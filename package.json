@@ -102,7 +102,8 @@
 			"smol-toml": ">=1.9.0 <2",
 			"source-map-js": ">=1.2.2 <2",
 			"minimatch@>=7 <11.0.10": ">=11.0.10 <12",
-			"cross-spawn@7": ">=7.1.0 <8"
+			"cross-spawn@7": ">=7.1.0 <8",
+			"semver@6": ">=6.3.2 <7"
 		},
 		"onlyBuiltDependencies": [
 			"sharp"
