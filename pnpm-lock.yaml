@@ -26,6 +26,7 @@ overrides:
   minimatch@>=7 <11.0.10: '>=11.0.10 <12'
   cross-spawn@7: '>=7.1.0 <8'
   semver@6: '>=6.3.2 <7'
+  semver@7: '>=7.8.6 <8'
 
 importers:
 
@@ -3490,11 +3491,6 @@ packages:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
     hasBin: true
 
-  semver@7.7.1:
-    resolution: {integrity: sha512-hlq8tAfn0m/61p4BVRcPzIGr6LKiMwo4VM6dGi6pt4qcRkmNzTcWq6eCEjEh+qXjkMDvPlOFFSGwQjoEa6gyMA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -4291,7 +4287,7 @@ snapshots:
       '@babel/traverse': 7.26.8
       '@babel/types': 7.26.8
       prettier: 3.4.2
-      semver: 7.7.1
+      semver: 7.8.6
     transitivePeerDependencies:
       - supports-color
 
@@ -7216,8 +7212,6 @@ snapshots:
   scheduler@0.27.0: {}
 
   semver@6.3.2: {}
-
-  semver@7.7.1: {}
 
   semver@7.8.6: {}
 
