@@ -20,6 +20,8 @@ Complements `/rcrdk-find-root-cause`, `/rcrdk-implement`, `/rcrdk-monitor-produc
 3. Read the output and exit code.
 4. Claim only what it shows. If it fails or could not run, say that.
 
+If the work has a saved plan, check its **Done when** list too, and tick only what has fresh evidence. See [task plans](../../rules/rcrdk/task-plans.md).
+
 Lint passing does not prove the build works, and passing tests do not prove the reported case is fixed. Start with the narrowest check, widen as needed, and stop when the proof is complete. Do not add cleanup or extra tests.
 
 ## Checklist (execute in order)

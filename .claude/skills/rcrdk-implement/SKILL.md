@@ -7,6 +7,12 @@ description: Writes complete, working code for an agreed task or plan. Use when 
 
 Write complete, working code for what was agreed. No pseudocode, and no "you could do it like this".
 
+## With a plan
+
+If the task has a saved plan, follow [task plans](../../rules/rcrdk/task-plans.md): start at the first open step, and tick each step as soon as its check passes.
+
+Give steps marked `parallel with` to subagents when each is large enough to be worth it, as the core rules say. Otherwise work through them in order.
+
 ## Before writing
 
 1. Restate what "done" means as something that can be checked.
@@ -36,6 +42,7 @@ Run typecheck, lint, and the relevant tests, and read the output. If the change 
 
 - What was implemented, and what was left out
 - Assumptions made
+- With a plan: its path, steps done out of the total, and the next open step
 - The next step for the current mode, from the core rules
 
 If no further step follows in this conversation, run `/rcrdk-summarize-delivery`.

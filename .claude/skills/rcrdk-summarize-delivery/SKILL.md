@@ -12,7 +12,8 @@ Close the current delivery per [honest delivery](../rcrdk-verify-fix/references/
 1. **Triad** — table Symptom | Likely cause | Evidence (state **after** the patch)
 2. **Status** — Closed | Partial | Unconfirmed (one line with justification)
 3. **Scopes** — if UX / data / backend were in the request, say what **was** and **was not** handled in this thread
-4. **Pending validation** — only if you did not prove in prod/staging; list what is missing and who/what is needed
+4. **Plan** — if there is a saved plan, bring its checkboxes and **Status** up to date as [task plans](../../rules/rcrdk/task-plans.md) says, and list every open box under what is still unresolved
+5. **Pending validation** — only if you did not prove in prod/staging; list what is missing and who/what is needed
 
 **Required output** (in this order):
 

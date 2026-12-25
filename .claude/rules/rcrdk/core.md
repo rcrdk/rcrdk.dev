@@ -49,6 +49,16 @@ The index can be behind the code, so confirm in the file before editing or repor
 
 Before working in an area, read its page in `docs/` if there is one. Update that page in the same change when behavior, routes, or architecture change.
 
+## Subagents
+
+A subagent starts without this conversation and costs extra tokens. Use one when it clearly helps:
+
+- a wide search where only the answer matters
+- a review that needs fresh eyes
+- large steps that share no files and do not need each other's result
+
+Work through everything else here. Give each subagent the goal, the files it may change, the check to run, and what to report. Tell it not to commit or edit the plan. Then read its diff and run the check yourself before calling the step done.
+
 ## Security
 
 - Never commit, print, or log secrets, tokens, or `.env` files.

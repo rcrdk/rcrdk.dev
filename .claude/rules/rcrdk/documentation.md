@@ -34,7 +34,7 @@ Read the ones that exist in this project:
 - **Route or public API change** — update the feature doc
 - **Architecture or major library choice** — update architecture overview and add an ADR
 - **New env var or external integration** — document in the feature doc or an ADR
-- **Completed or started plan task** — update `docs/status/current-task.md` and plan checkboxes
+- **Completed or started plan task** — update `docs/status/current-task.md` if it exists, and the plan as [task plans](task-plans.md) says
 - **User-facing behavior verified** — update `docs/status/application.md`
 
 Skip doc updates for trivial refactors that do not change behavior agents need to know.
@@ -60,7 +60,7 @@ The `check:docs-drift` script runs on pre-commit (see `package.json` for the exa
 - App routes (`page.tsx`, `layout.tsx`, `route.ts`) change without a staged doc touch
 - `src/env.ts` changes without a staged doc touch
 
-Allowed doc paths that satisfy the check: `docs/features/`, `docs/status/`, `docs/architecture/`, `docs/spec/`, `docs/superpowers/`, `docs/runbooks/`, `docs/workflows/`, `docs/adr/`.
+Allowed doc paths that satisfy the check: `docs/features/`, `docs/status/`, `docs/architecture/`, `docs/spec/`, `docs/plans/`, `docs/superpowers/`, `docs/runbooks/`, `docs/workflows/`, `docs/adr/`.
 
 ## Feature doc location
 
