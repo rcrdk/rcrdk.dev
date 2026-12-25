@@ -92,7 +92,7 @@ At the end of the interview, produce:
 - [rule]
 
 **Done criteria**
-[how to validate it is working]
+- [ ] [one result that can be checked]
 
 **Constraints**
 [technical, deadline, dependency]
@@ -101,8 +101,9 @@ At the end of the interview, produce:
 - [assumption]: needs validation with [whom]
 
 **Next step**
-→ `/rcrdk-plan-task` break into implementation steps
+→ `/rcrdk-plan-task` break into implementation steps; the done criteria become its **Done when** list
 → `/rcrdk-design-architecture` validate technical decisions before executing
+→ `/rcrdk-modern-web` look up native browser options [HTML, CSS, or browser work only]
 ```
 
 ## Limits

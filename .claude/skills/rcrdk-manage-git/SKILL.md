@@ -14,7 +14,7 @@ Do not commit or push without an explicit request in the current turn. Loading t
 
 ## GitHub CLI
 
-Use `zsh -ic 'gh-personal …'` for everything on GitHub, never plain `gh`. The core rules have the account check to run first.
+Use `gh` for everything on GitHub. The core rules have the account check to run before changing anything.
 
 ## Fundamental rule: after “shipping to the repo” (push)
 

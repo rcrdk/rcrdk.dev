@@ -2,23 +2,19 @@
 /**
  * PreToolUse hook for Bash.
  *
- * Denies GitHub CLI calls that skip the gh-personal alias, and asks before
- * skipping git hooks or force pushing. It catches mistakes; it is not a
- * security boundary.
+ * Asks before skipping git hooks or force pushing. It catches mistakes; it is
+ * not a security boundary.
  */
 
 import { realpathSync } from 'node:fs'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const GH_REASON =
-	"Use the personal GitHub alias in an interactive zsh instead: zsh -ic 'gh-personal …'. Never call gh or gh-myside directly."
 const NO_VERIFY_REASON = 'This skips git hooks. Confirm only if you asked for it.'
 const OTHER_DIRECTORY_REASON = 'This commits or pushes in a directory or with settings given on the command line. Confirm only if you asked for it.'
 const FORCE_PUSH_REASON = 'This force pushes and can overwrite remote commits. Confirm only if you asked for it.'
 
 const SHELLS = new Set(['zsh', 'bash', 'sh'])
-const FORBIDDEN_CLIS = new Set(['gh', 'gh-myside'])
 
 /** Words that can stand in front of the real command. */
 const PREFIXES = new Set(
@@ -301,7 +297,6 @@ const evaluateWords = (words) => {
 
 	const name = basename(executable)
 
-	if (FORBIDDEN_CLIS.has(name)) return { decision: 'deny', reason: GH_REASON }
 	if (name === 'git') return evaluateGit(args)
 	if (name === 'eval') return evaluateCommand(args.join(' '))
 
@@ -316,10 +311,7 @@ const evaluateWords = (words) => {
 export const evaluateCommand = (command) => {
 	const results = parseCommands(command).commands.map(evaluateWords)
 
-	return (
-		results.find(({ decision }) => decision === 'deny') ??
-		results.find(({ decision }) => decision === 'ask') ?? { decision: 'allow' }
-	)
+	return results.find(({ decision }) => decision === 'ask') ?? { decision: 'allow' }
 }
 
 const readCommand = (input) => {

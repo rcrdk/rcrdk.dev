@@ -20,7 +20,7 @@ Start this table. If the evidence is empty, keep investigating.
 
 - Name the scope: UX, data, or backend. Handle one at a time.
 - Follow the data to the point of failure.
-- Reproduce the exact reported case. Use the Verification section of `.claude/rules/project.md` if there is one.
+- Reproduce the exact reported case. Use the Verification section of `.claude/rules/project.md` if there is one. If the symptom shows in a web page, reproduce it there and read the console and network: [browser evidence](../rcrdk-verify-fix/references/browser-evidence.md).
 - Compare with similar code that works.
 
 Without a stack trace, add logs at decision points, check the state at each step, and reduce to the smallest failing case. Remove the logs afterwards.

@@ -62,7 +62,7 @@ Type `/rcrdk-` to see the shared skills. The quality mode lives in `.claude/rule
 - Run typecheck on changed files before committing
 - Follow commit format: `type(scope): subject` (see [core.md](.claude/rules/rcrdk/core.md))
 - Match existing naming and file structure conventions
-- Call the GitHub CLI only through the `gh-personal` alias — `zsh -ic 'gh-personal …'` (see [core.md](.claude/rules/rcrdk/core.md))
+- Use `gh` directly for GitHub, without aliases (see [core.md](.claude/rules/rcrdk/core.md))
 
 ### Ask first
 
@@ -75,7 +75,6 @@ Type `/rcrdk-` to see the shared skills. The quality mode lives in `.claude/rule
 - Commit secrets or API keys
 - Force push to shared branches
 - Modify unrelated code in the same PR
-- Run plain `gh`, `gh-myside`, or `GH_CONFIG_DIR=… gh` — always `gh-personal`
 
 ## PR Checklist
 

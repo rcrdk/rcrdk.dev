@@ -29,6 +29,7 @@ Find real problems, the way someone would who has to maintain this code in produ
 
 **Suggestion: optional**
 - Clearer names, simpler code, more idiomatic patterns
+- Custom browser code or a library where a native feature may do the job. Name the feature and a search term for `/rcrdk-modern-web`
 
 For each business rule the change touches, check what the code assumes without verifying, then try empty, zero, negative, and boundary values, a user without permission, two calls at once, and a failure halfway. For a deeper pass, run `/rcrdk-review-logic`.
 
@@ -51,6 +52,7 @@ If there are no findings, say so, and say what you could not check.
 
 - Critical findings go to `/rcrdk-implement`, and missing cases to `/rcrdk-write-tests`.
 - Run `/rcrdk-review-security` next if the security conditions in the core rules apply. Never skip it silently.
+- If a finding depends on browser support or current web API behavior, check it with `/rcrdk-modern-web` before reporting it. If you cannot run commands, phrase it as a question and suggest the search.
 
 ## Limits
 
