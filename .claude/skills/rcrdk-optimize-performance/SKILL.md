@@ -21,6 +21,8 @@ Before any analysis, establish the current measurable state:
 - Memory consumption (peak and average)
 - Bundle size (gzip)
 
+For a slow page, record a performance trace and list the network requests with a browser tool if there is one: [browser evidence](../rcrdk-verify-fix/references/browser-evidence.md).
+
 If there is no measurement data, the first step is to instrument — not optimize.
 
 ### 2. Identify the main bottleneck

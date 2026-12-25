@@ -1,99 +1,59 @@
 ---
 name: rcrdk-index-codebase
-description: Indexes the project in the Codebase Memory MCP and keeps the index out of git. Use when setting up code search, or after large changes.
+description: Indexes the project in the Codebase Memory MCP and keeps the index outside the repository. Use when setting up code search, or after large changes.
 disable-model-invocation: true
 allowed-tools: Bash, Read, Edit, Glob, Grep
 ---
 
 # Index codebase
 
-When this command runs, index or reindex the **current project** into the [Codebase Memory MCP](https://github.com/DeusData/codebase-memory-mcp) knowledge graph so agents can query architecture, symbols, and dependencies before reading files.
+Index or reindex this project in the [Codebase Memory MCP](https://github.com/DeusData/codebase-memory-mcp), so Claude can ask the graph before reading files.
 
-Do **not** commit unless the user explicitly asks. Do **not** push.
+**The index stays outside the repository**, in `~/.cache/codebase-memory-mcp/`. Always pass `persistence: false`. With `persistence: true`, the server writes a copy to `.codebase-memory/` in the repository and keeps updating it.
 
-## Step 1 — Verify MCP is configured (required first)
+Do not commit or push.
 
-Before indexing, confirm the Codebase Memory MCP is available. **Do not skip this step.**
+## 1. Check the server
 
-### A) Look for the tools
+Look for `index_repository`, `index_status`, and `list_projects` among this session's tools. The server may be named `codebase-memory` or `codebase-memory-mcp`. Call `list_projects` to confirm that it answers.
 
-Check that the server's tools are available in this session: at least `index_repository`, `index_status`, and `list_projects`. The server may be named `codebase-memory` or `codebase-memory-mcp`. If the tools are missing or the server reports an error, go to [MCP not configured](#mcp-not-configured--stop-here).
+If the tools are missing or the call fails, do not index. Run `claude mcp list`, and tell the user what applies:
 
-### B) Check the configuration
+| Finding | What to do |
+| --- | --- |
+| Not configured | Offer to add it from [templates/mcp.json](templates/mcp.json) to the project's `.mcp.json`, merged with the servers already there. Write only after a yes |
+| Waiting for approval | Approve it in `/mcp` |
+| Failed to connect | The first download can take longer than Claude Code waits. Run `npx -y codebase-memory-mcp@0.13.0 --version` once, then reconnect in `/mcp` |
+| Configured twice, for the user and the project | Suggest keeping one |
 
-Look for the server in the project's `.mcp.json`, or run `claude mcp list`. If it is configured but the tools are missing, the session needs a restart or the server needs approval in `/mcp`.
+After adding or changing a server, the user restarts the session and starts this skill again.
 
-### C) Smoke test (when probe succeeds)
+## 2. Index
 
-Call `list_projects` with empty arguments. If the call errors with connection/auth failures → [MCP not configured](#mcp-not-configured--stop-here).
+Call `index_repository` with:
 
-## MCP not configured — stop here
+- `repo_path`: the absolute path from `git rev-parse --show-toplevel`
+- `mode`: `full`. Use `moderate` or `fast` only when the user asks, or when the repository is very large
+- `persistence`: `false`
 
-Do not index. Tell the user the server is missing, and offer to add it to the project's `.mcp.json` from [templates/mcp.json](templates/mcp.json). Merge it with existing servers, and write only after the user agrees.
+Reindexing is the same call. After a server upgrade, the first index is a full rebuild.
 
-Then the user must restart Claude Code, approve the server, and start `/rcrdk-index-codebase` again. Installation help: https://github.com/DeusData/codebase-memory-mcp#installation
+## 3. Check
 
-## Step 2 — Resolve repository path
+1. Call `index_status` and confirm that the project appears.
+2. Run `git status --short` and confirm that indexing added nothing to the repository.
+3. If a `.codebase-memory/` folder from an older setup exists, say so and offer to remove it. If Git tracks it, include `git rm -r --cached .codebase-memory` in the offer.
 
-1. Use the workspace / git repository root (prefer `git rev-parse --show-toplevel` when inside a git repo).
-2. Pass an **absolute** path to `index_repository.repo_path`.
-
-## Step 3 — Gitignore the index folder (required before indexing)
-
-Codebase Memory MCP writes local artifacts under **`.codebase-memory/`** at the repo root (e.g. `graph.db.zst` when `persistence: true`). This folder must **never** be committed.
-
-**Do not proceed to Step 4 until this step is complete.**
-
-1. Read `.gitignore` at the repo root (create the file if missing).
-2. If `.codebase-memory/` is **not** already ignored (check for `.codebase-memory/` or `.codebase-memory` entries), **append**:
-
-   ```gitignore
-   # Codebase Memory MCP (local index — see /rcrdk-index-codebase)
-   .codebase-memory/
-   ```
-
-3. If `.codebase-memory/` already exists and is **tracked** by git, untrack it without deleting local files:
-
-   ```bash
-   git rm -r --cached .codebase-memory 2>/dev/null || true
-   ```
-
-4. Do **not** stage or commit `.gitignore` unless the user explicitly asked to commit in this invocation. Mention the change in the Step 5 summary.
-
-**Hard rule:** never add `.codebase-memory/` or its contents to the repository — local cache only, unless the user explicitly overrides this in the same turn.
-
-## Step 4 — Index or reindex
-
-1. Optionally call `index_status` with `project` set to the repo folder name (basename of `repo_path`) to report current state.
-2. Call **`index_repository`**:
-   - `repo_path`: absolute path from Step 2
-   - `mode`: `full` (default) — use `moderate` or `fast` only if the user asks or the repo is extremely large and timing matters
-   - `persistence`: `false` unless the user explicitly wants a team-shared artifact under `.codebase-memory/` (folder stays gitignored either way)
-3. Reindexing uses the same call — `index_repository` refreshes an existing graph.
-
-## Step 5 — Verify and summarize
-
-1. Call `index_status` again (or `list_projects`) to confirm the project appears.
-2. Reply briefly:
+## Output
 
 ```markdown
 ## Codebase indexed
 
-- **Project**: <name>
-- **Path**: <absolute repo_path>
+- **Project**: [name]
 - **Mode**: full
-- **MCP**: codebase-memory-mcp ✓
-- **Index folder**: `.codebase-memory/` (local only)
-- **.gitignore**: `.codebase-memory/` <added | already present | untracked from git index>
-
-Agents should query Codebase Memory before broad filesystem search (see the core rules).
+- **Size**: [nodes and edges]
+- **Stored in**: `~/.cache/codebase-memory-mcp/`, nothing in the repository
+- **Not covered**: [files the server could not parse, or none]
 ```
 
-If indexing fails, include the MCP error text and link to https://github.com/DeusData/codebase-memory-mcp#installation for troubleshooting.
-
-## Hard boundaries
-
-1. Do not call `index_repository` until `.codebase-memory/` is in `.gitignore` (Step 3).
-2. Do not commit or push unless the user explicitly asks.
-3. Do not commit `.codebase-memory/` contents — only `.gitignore` may be committed when asked.
-4. Do not modify `.mcp.json` without the user's agreement.
+If indexing fails, show the server's error.

@@ -1,16 +1,19 @@
 # Credits and licenses
 
-Some kit skills adapt ideas from these projects, rewritten for this kit. None of them needs to be installed.
+Some kit skills adapt ideas from these projects, rewritten for this kit. None of them needs to be installed. `rcrdk-modern-web` downloads its command-line tool with `npx` when it runs.
 
 | Source | Version | License | Used in |
 | --- | --- | --- | --- |
 | [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills), based on [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) | Unversioned | MIT | `rcrdk-coding-guidelines` (close to the original), `core.md`, `rcrdk-implement` |
 | [superpowers](https://github.com/obra/superpowers) | 7.0.2 | MIT | `rcrdk-plan-task`, `rcrdk-clarify-requirements`, `rcrdk-find-root-cause`, `rcrdk-tdd`, `rcrdk-write-tests`, `rcrdk-verify-fix`, `rcrdk-review-code` |
 | caveman | 4.0.1 | Apache-2.0 | `core.md`, `rcrdk-implement`, `rcrdk-find-root-cause`, `rcrdk-verify-fix`, `rcrdk-refactor-code`, `rcrdk-review-code`, commit message reference |
+| [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) | 1.0.5 | Apache-2.0 | `rcrdk-modern-web` |
 
 The Karpathy Guidelines repository states MIT in its README, but had no license file or copyright notice when checked on 2026-12-25.
 
 caveman: Copyright 2026 Julius Brussee. Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The adapted parts were rewritten and shortened.
+
+Modern Web Guidance: by Google Chrome and contributors. Licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The workflow was rewritten and shortened; the guides are not copied into the kit.
 
 ## superpowers
 

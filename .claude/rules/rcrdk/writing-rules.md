@@ -7,8 +7,8 @@ paths:
 
 ## Where rules live
 
-- `.claude/rules/rcrdk/` comes from [agent-kit](https://github.com/rcrdk/agent-kit). Local edits are allowed, and the kit's installer keeps them, but send reusable changes to agent-kit.
-- Project rules go directly in `.claude/rules/`, with a name that does not start with `rcrdk`. The installer never touches them.
+- `.claude/rules/rcrdk/` comes from [agent-kit](https://github.com/rcrdk/agent-kit). Local edits are allowed, and kit updates keep them, but send reusable changes to agent-kit.
+- Project rules go directly in `.claude/rules/`, with a name that does not start with `rcrdk`. Kit updates never touch them.
 
 ## Format
 

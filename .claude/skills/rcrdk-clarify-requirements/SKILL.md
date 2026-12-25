@@ -103,6 +103,7 @@ At the end of the interview, produce:
 **Next step**
 → `/rcrdk-plan-task` break into implementation steps
 → `/rcrdk-design-architecture` validate technical decisions before executing
+→ `/rcrdk-modern-web` look up native browser options [HTML, CSS, or browser work only]
 ```
 
 ## Limits

@@ -12,6 +12,7 @@ Turn a request into ordered steps that someone else could follow. **Do not write
 1. Read the code and docs involved. Do not ask what they already answer.
 2. Take the mode (Strict or Lean) and any security exceptions from `.claude/rules/project.md`. Without it, use Lean for small tasks.
 3. If the requirement is vague, run `/rcrdk-clarify-requirements` first. If the structure is undecided, run `/rcrdk-design-architecture`. If the question is whether to build it at all, run `/rcrdk-prioritize-product`.
+4. If a step would add custom code or a library for something the browser may do natively, such as a dialog, tooltip, form control, or animation, run a search with `/rcrdk-modern-web` first. The answer can change the steps. For other HTML, CSS, or browser work, only suggest it in the handoff.
 
 ## Steps
 
@@ -35,6 +36,7 @@ Turn a request into ordered steps that someone else could follow. **Do not write
 - [ ] 1. [action] — `path/to/file` — check: [how to know it worked]
 
 ### Handoff
+- [ ] `/rcrdk-modern-web` — [HTML, CSS, or browser work only: guide ids found, or terms to search]
 - [ ] `/rcrdk-implement`
 - [ ] `/rcrdk-find-root-cause` — [when]
 - [ ] `/rcrdk-write-tests` — [Strict: yes, unless waived with a reason]
