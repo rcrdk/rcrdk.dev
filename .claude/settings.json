@@ -1,20 +1,36 @@
 {
-  "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
-  },
-  "permissions": {
-    "allow": [
-      "Bash(git status:*)",
-      "Bash(git diff:*)",
-      "Bash(git log:*)",
-      "Bash(git branch --list:*)",
-      "Bash(git branch --show-current:*)",
-      "Glob",
-      "Grep"
-    ],
-    "ask": [
-      "Bash(git push:*)",
-      "Bash(git commit:*)"
-    ]
-  }
+	"env": {
+		"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+	},
+	"permissions": {
+		"allow": [
+			"Bash(git status:*)",
+			"Bash(git diff:*)",
+			"Bash(git log:*)",
+			"Bash(git branch --list:*)",
+			"Bash(git branch --show-current:*)",
+			"Glob",
+			"Grep"
+		],
+		"ask": [
+			"Bash(git push:*)",
+			"Bash(git commit:*)"
+		]
+	},
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node",
+						"args": [
+							"${CLAUDE_PROJECT_DIR}/.claude/hooks/rcrdk-guard-bash.mjs"
+						]
+					}
+				]
+			}
+		]
+	}
 }

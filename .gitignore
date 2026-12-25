@@ -39,21 +39,8 @@ next-env.d.ts
 # pwa
 **/public/sw.js
 
-# agent symlinks and generated files (created by pnpm setup:agent-links)
-# The sources under agents/ are committed — only these generated views are ignored.
-.cursor/rules
-.cursor/skills
-.cursor/commands
-.cursor/agents
-.cursor/mcp.json
-.claude/rules
-.claude/skills
-.claude/commands
-.claude/agents
+# Claude Code personal settings
 .claude/settings.local.json
-.cursorrules
-CLAUDE.md
-agents/commit-messages.cursorrules
 
 # Codebase Memory MCP (local index — see /rcrdk-index-codebase)
 .codebase-memory/

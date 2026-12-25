@@ -3,9 +3,5 @@
 /out
 /build
 
-# Copied verbatim from agent-kit. Formatting them here would make every future
-# copy-in produce a diff in every file, hiding the changes that matter.
-/agents/rules
-/agents/personas
-/agents/commands
-/agents/skills
+# Kit files must stay unchanged, or agent-kit updates see them as edited
+/.claude
