@@ -4,47 +4,20 @@ paths:
   - '**/*.spec.tsx'
 ---
 
-# Element Selection
+# Element selection
 
-Use this rule when writing or editing tests that query the DOM. Prefer semantic queries; use data-testid when role/label are not practical.
+Pick the first that works:
 
-### Prefer data-testid over querySelector
+1. `getByRole` with a name, or `getByLabelText`
+2. `getByText`
+3. `getByTestId`, when there is no role, label, or stable text
 
-Avoid using `querySelector` or `querySelectorAll`. Instead, implement `data-testid` attributes on component elements that need to be tested. Use `screen.getByTestId()` from React Testing Library for better test maintainability and accessibility.
+Never use `querySelector`.
 
-- ✅ Good:
+```tsx
+// ✅ Good
+screen.getByRole('button', { name: 'Submit' })
 
-  ```tsx
-  // Component
-  <button data-testid="submit-button">Submit</button>
-
-  // Test
-  const submitButton = screen.getByTestId('submit-button')
-  expect(submitButton).toBeInTheDocument()
-  ```
-
-- ❌ Bad:
-  ```tsx
-  // Test
-  const { container } = render(<Button>Submit</Button>)
-  const button = container.querySelector('button')
-  expect(button).toBeInTheDocument()
-  ```
-
-### Using Semantic Queries
-
-When possible, prefer semantic queries like `getByRole`, `getByLabelText`, or `getByText` over `getByTestId` for better accessibility testing:
-
-- ✅ Good:
-
-  ```tsx
-  const button = screen.getByRole('button', { name: 'Submit' })
-  const input = screen.getByLabelText('Email address')
-  ```
-
-- ❌ Bad (use getByRole/getByLabelText when role or label is available):
-
-  ```tsx
-  const button = screen.getByTestId('submit-button')
-  const input = screen.getByTestId('email-input')
-  ```
+// ❌ Bad
+container.querySelector('button')
+```

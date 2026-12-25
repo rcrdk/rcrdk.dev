@@ -4,37 +4,13 @@ paths:
   - '**/*.spec.tsx'
 ---
 
-# Fixing Failing Tests
+# Fixing failing tests
 
-When asked to fix a failing test, do not assume production code is wrong. First determine whether the failure can be resolved by updating only the test.
+First find out which side is wrong: the test or the code.
 
-## Default approach
+- **The test is outdated** (changed copy, stale mock, removed prop): update the test.
+- **The code looks wrong:** stop and explain the conflict. Ask whether to fix the code, or to accept the new behavior and update the test. Leave the test failing until the user answers.
 
-1. Prefer updating the test when production behavior is correct.
-2. Do not modify production code only to make a test pass.
-3. If fixing the test requires changing component, function, or public API behavior, **stop and ask for confirmation** before changing production code.
-4. Explain why production code would need to change.
+Never change production code only to make a test pass, and never change an expectation to match behavior that looks like a bug.
 
-## When production may be wrong
-
-If you identify a clear bug that contradicts expected behavior, explain the issue and ask whether to:
-
-- update only the test; or
-- update both the implementation and the tests.
-
-Never silently change production behavior to match an outdated or incorrect test.
-
-## Examples
-
-- ✅ Good: Test expects old copy but UI copy was intentionally updated → update the test assertion.
-- ✅ Good: Test uses wrong `queryKey` order while the hook correctly sorts keys → fix the test expectation.
-- ✅ Good: Test mocks are stale after a refactor → update mocks and test setup only.
-
-- ❌ Bad: Test fails because a button is disabled during loading → change component to keep the button enabled just to pass the test.
-- ❌ Bad: Test expects a removed prop → add the prop back to the component without confirming the API change was intentional.
-- ❌ Bad: Test and implementation disagree on business rules → change production logic without explaining the conflict and asking first.
-
-## Related rules
-
-- [test-approach](test-approach.md) - Functional tests and base props reuse
-- [test-mocks](test-mocks.md) - Shared mocks from `@/mocks/`
+Do not weaken a test to make it pass: no removed assertions, looser matchers, or `skip`.

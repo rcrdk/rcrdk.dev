@@ -1,6 +1,6 @@
 ---
 name: rcrdk-commit-changes
-description: Commits staged files first, then the rest as small grouped commits with tests last. Never pushes. Use when changes are ready and you want a clean commit history.
+description: Commits staged files first, then the rest as small grouped commits, docs with their code and tests last. Never pushes. Use when changes are ready and you want a clean commit history.
 disable-model-invocation: true
 argument-hint: "[optional path or scope to limit the commits]"
 allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git restore:*), Read, Glob, Grep
@@ -13,7 +13,7 @@ When this command runs:
 1. If the index has **staged** changes, commit them first with an appropriate Conventional Commit message (split by concern when needed).
 2. Then commit **unstaged and untracked** working-tree changes as multiple small layer-bucket Conventional Commits.
 
-Do **not** push. Do **not** add task codes (e.g. `PW-0000`) unless the user explicitly asks in this invocation.
+Do **not** push. Do **not** add task codes (e.g. `ABC-123`) unless the user explicitly asks in this invocation.
 
 ## Preconditions
 
@@ -61,8 +61,12 @@ Prefer **many small commits**. Group unstaged/untracked files into buckets and c
 |     6 | Assets              | images, fonts, static media                                                                              | one asset or tight group                           |
 |     7 | UI components       | `src/shared/components/`, `src/features/**/components/`, route `_components/`                            | one component folder per commit                    |
 |     8 | App wiring          | `src/app/`, server actions, route entry, config                                                          | one concern per commit                             |
-|     9 | Docs                | `docs/`, `.claude/` (rules and skills)                                                                    | one concern per commit                             |
+|     9 | Standalone docs     | `docs/` pages that describe no code change here, `.claude/` (rules and skills)                           | one concern per commit                             |
 |    10 | **Tests**           | always last                                                                                              | separate commits only — never with production code |
+
+### Docs go with their code
+
+A docs page that describes a code change goes in the same commit as that code, as [documentation](../../rules/rcrdk/documentation.md) says. When the change spans several commits, put the page in the first commit that changes the feature's behavior, routes, or public API. Some projects check this in a pre-commit hook: read the hook first, and if it wants docs with every feature commit, use one commit per feature instead of splitting by layer.
 
 ### Soft pairing (same commit allowed)
 
@@ -78,7 +82,7 @@ Prefer **many small commits**. Group unstaged/untracked files into buckets and c
 - Types, utils, and schemas are usually **independent** — give them their own commits even when part of the same feature.
 - UI components, icons, and assets each get **their own** commits (do not bundle unrelated UI into one commit).
 - If multiple unrelated concerns appear in one bucket, split further by concern.
-- When a feature spans layers, still commit **bottom-up** (types → … → UI → wiring → docs → tests), not as one feature commit.
+- When a feature spans layers, still commit **bottom-up** (types → … → UI → wiring → standalone docs → tests), not as one feature commit.
 
 ### Test path detection
 

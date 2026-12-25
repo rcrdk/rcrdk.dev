@@ -22,6 +22,7 @@ export default defineConfig([
 		rules: {
 			'prettier/prettier': 'error',
 			camelcase: 'off',
+			eqeqeq: 'error',
 			'import/prefer-default-export': 'off',
 			'react/jsx-filename-extension': 'off',
 			'react/jsx-props-no-spreading': 'off',
@@ -58,7 +59,7 @@ export default defineConfig([
 			'@typescript-eslint/explicit-module-boundary-types': 'off',
 			'no-use-before-define': 'off',
 			'@typescript-eslint/no-use-before-define': 'warn',
-			'@typescript-eslint/no-explicit-any': 'off',
+			'@typescript-eslint/no-explicit-any': 'error',
 			'@typescript-eslint/no-var-requires': 'off',
 			'@typescript-eslint/consistent-type-imports': 'error',
 			'jsx-a11y/alt-text': [

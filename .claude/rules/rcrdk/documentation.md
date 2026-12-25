@@ -35,7 +35,7 @@ Read the ones that exist in this project:
 - **Architecture or major library choice** — update architecture overview and add an ADR
 - **New env var or external integration** — document in the feature doc or an ADR
 - **Completed or started plan task** — update `docs/status/current-task.md` if it exists, and the plan as [task plans](task-plans.md) says
-- **User-facing behavior verified** — update `docs/status/application.md`
+- **User-facing behavior verified** — update `docs/status/application.md` if it exists
 
 Skip doc updates for trivial refactors that do not change behavior agents need to know.
 
@@ -48,19 +48,13 @@ Before considering work done, confirm docs are current:
 - [ ] Updated `docs/status/current-task.md` and plan checkboxes if task progress changed
 - [ ] Updated `docs/status/application.md` if user-visible behavior changed
 - [ ] Added or updated an ADR for architectural decisions
-- [ ] Staged doc updates in the **same commit** as code (pre-commit runs the `check:docs-drift` script)
+- [ ] Doc updates are in the **same commit** as the code they describe
 
 Suggest `/rcrdk-check-project-rules` to the user before merge to catch docs drift on the full branch.
 
-## Docs drift (pre-commit)
+## Docs check
 
-The `check:docs-drift` script runs on pre-commit (see `package.json` for the exact command). It fails when:
-
-- Production files (`src/features/<feature>/`, or the project's domain folders) are staged without any `docs/` update in the same commit
-- App routes (`page.tsx`, `layout.tsx`, `route.ts`) change without a staged doc touch
-- `src/env.ts` changes without a staged doc touch
-
-Allowed doc paths that satisfy the check: `docs/features/`, `docs/status/`, `docs/architecture/`, `docs/spec/`, `docs/plans/`, `docs/superpowers/`, `docs/runbooks/`, `docs/workflows/`, `docs/adr/`.
+Some projects have a script, such as `check:docs-drift`, that fails a commit when code changes without docs. Look for it in `package.json` and the pre-commit hook. If there is one, read it to learn which paths it accepts. Never touch a docs page only to make it pass.
 
 ## Feature doc location
 

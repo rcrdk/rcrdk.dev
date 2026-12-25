@@ -218,7 +218,6 @@ Do not fix the entire codebase unless the user asks — report error counts if t
 2. Do not overwrite existing config files without confirming when content differs materially.
 3. Do not commit or push unless the user explicitly asks.
 4. Do not change application source code — config, hooks, docs, and `package.json` only (unless user asks to fix lint errors).
-5. Do not install release-please or other saas-template-only DX unless the user selects it separately.
 
 ## Reference
 
@@ -227,4 +226,3 @@ Do not fix the entire codebase unless the user asks — report error counts if t
 | DX templates (primary) | [templates/](templates/) |
 | utils DX guide | https://github.com/rcrdk/utils/blob/main/README-DX.md |
 | VS Code setup | https://github.com/rcrdk/utils/blob/main/.vscode/README.md |
-| saas-template DX | https://github.com/rcrdk/saas-template/blob/main/README-DX.md (extends utils with release-please) |

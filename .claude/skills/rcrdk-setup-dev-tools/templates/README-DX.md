@@ -113,6 +113,8 @@ Config: [`eslint.config.mjs`](./eslint.config.mjs) (ESLint 9 flat config)
 | Rule                                         | Level | Notes                                                        |
 | -------------------------------------------- | ----- | ------------------------------------------------------------ |
 | `prettier/prettier`                          | error | Formatting must match Prettier                               |
+| `@typescript-eslint/no-explicit-any`         | error | Use the real type, `unknown`, or a generic                   |
+| `eqeqeq`                                     | error | Use `===` and `!==`                                          |
 | `@typescript-eslint/consistent-type-imports` | error | Use `import type { … }` for types                            |
 | `no-restricted-imports`                      | error | Blocks deep relative imports (`../../**`) — use `@/` aliases |
 | `import/extensions`                          | error | No file extensions in imports                                |

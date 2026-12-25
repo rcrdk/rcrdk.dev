@@ -44,26 +44,19 @@ Prioritize:
 ### 2. 🔴 RED — write the test first
 
 Test rules:
-- Name describes the behavior: `test_should_reject_expired_token`
+- Name describes the behavior: `should reject an expired token`
 - AAA structure: Arrange → Act → Assert
-- One main assert per test
+- One behavior per test
 - Test must **fail** now, for the expected reason. Run it and read the message. A typo or import error does not count, and a test that passes without code proves nothing
 
-```python
-# Example
-def test_should_calculate_priority_score_with_mandatory_trigger():
-    # Arrange
-    context = LeadContext(
-        trigger=MandatoryTrigger.CALL_REQUIRED,
-        client_intent=ClientIntent.SOFT_INTEREST,
-        commitment_overdue=False
-    )
+```typescript
+it('should apply the discount when the coupon is valid', () => {
+  const cart = buildCart({ subtotal: 100, coupon: { percentage: 10 } })
 
-    # Act
-    score = calculate_priority_score(context)
+  const total = calculateTotal(cart)
 
-    # Assert
-    assert score >= 100  # mandatory trigger should dominate
+  expect(total).toBe(90)
+})
 ```
 
 ### 3. 🟢 GREEN — minimum code to pass
@@ -122,24 +115,18 @@ You may not:
 
 ## Test good practices
 
-```python
-# ✅ Name describes the behavior
-def test_should_reprioritize_when_high_value_lead_reengages(): ...
+```typescript
+// ✅ One behavior per test, and the name says which
+it('should return an empty list when the user has no orders', () => {
+  expect(getOpenOrders([])).toEqual([])
+})
 
-# ✅ One behavior per test
-def test_should_return_empty_queue_when_sdr_has_no_leads(): ...
-
-# ✅ Explicit Arrange / Act / Assert
-def test_should_apply_pressure_penalty():
-    context = build_context(pressure_count=5)   # Arrange
-    score = calculate_score(context)             # Act
-    assert score < 0                             # Assert
-
-# ❌ Unrelated multiple asserts
-def test_score():
-    assert calculate_score(ctx1) == 100
-    assert calculate_score(ctx2) == 50
-    assert format_action(action) == "reply_now"
+// ❌ Unrelated behaviors in one test
+it('should work', () => {
+  expect(calculateTotal(emptyCart)).toBe(0)
+  expect(calculateTotal(fullCart)).toBe(50)
+  expect(formatStatus('paid')).toBe('Paid')
+})
 ```
 
 ## Limits

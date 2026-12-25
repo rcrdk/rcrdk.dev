@@ -4,41 +4,19 @@ paths:
   - '**/*.tsx'
 ---
 
-# Function Parameters
+# Function parameters
 
-When a function accepts three or more arguments, use a single object parameter instead of positional arguments. This makes call sites self-documenting and avoids argument-order mistakes.
+Three or more parameters become one object. One or two positional parameters are fine when their meaning is obvious.
 
-- ✅ Good:
+- Name the type after the function: `CreateTaskParams`.
+- Destructure it in the signature, and wrap it in `Readonly`.
 
-  ```typescript
-  interface CreateTaskParams {
-    dealId: number
-    title: string
-    userId: number
-  }
+```typescript
+// ✅ Good
+type CreateTaskParams = { dealId: number; title: string; userId: number }
 
-  export const createTask = ({ dealId, title, userId }: Readonly<CreateTaskParams>) => {
-    const payload = { dealId, title, userId }
-    return payload
-  }
+const createTask = ({ dealId, title, userId }: Readonly<CreateTaskParams>) => ({ dealId, title, userId })
 
-  createTask({ dealId: 1, title: 'Follow up', userId: 42 })
-  ```
-
-- ❌ Bad:
-
-  ```typescript
-  export const createTask = (dealId: number, title: string, userId: number) => {
-    const payload = { dealId, title, userId }
-    return payload
-  }
-
-  createTask(1, 'Follow up', 42)
-  ```
-
-### Guidelines
-
-- Name the params type after the function: `CreateTaskParams`, `GetEntryParams`
-- Destructure the object in the function signature
-- Wrap params types with `Readonly` when the function must not mutate them
-- One or two positional arguments are fine when the meaning is obvious
+// ❌ Bad
+const createTask = (dealId: number, title: string, userId: number) => ({ dealId, title, userId })
+```

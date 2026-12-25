@@ -12,6 +12,7 @@
 - **Styling**:
 - **Tests**:
 - **Deploy**:
+- **GitHub account**: [login that `gh` must use, or remove this line]
 
 ## Architecture
 

@@ -6,7 +6,7 @@ These apply to every task. More detailed rules in this folder load when a matchi
 
 - State assumptions. When a request has several readings, present them instead of picking one silently.
 - Choose the simplest implementation that fully meets the request. No speculative options, abstractions, or indirection.
-- Change only what the task needs. Do not improve, reformat, or delete unrelated code; mention it instead.
+- Change only what the task needs. Do not improve, reformat, or delete unrelated code; mention it instead. Match the existing style, and remove only what your own change left unused.
 - Define how success will be checked before starting, and stop when it passes.
 - Start with the smallest version that works end to end, then add to it. Never trade a working product for unfinished complexity.
 - Do not preserve backward compatibility: remove obsolete paths instead of adding compatibility layers, fallbacks, or migrations. Do not accept a stopgap meant to be replaced later.
@@ -34,7 +34,7 @@ Detect the package manager from `packageManager` in `package.json`, then the loc
 ## GitHub CLI
 
 - Use `gh` directly, without aliases or a custom `GH_CONFIG_DIR`.
-- Before changing anything on GitHub, `gh api user --jq .login` must print `rcrdk`. `rcrdkw` is the wrong account.
+- When `project.md` or `CLAUDE.md` names a GitHub account, `gh api user --jq .login` must print it before you change anything on GitHub.
 - If the login is wrong or access is refused, say what you saw and stop. Do not switch accounts or work around it.
 
 ## Finding code

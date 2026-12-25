@@ -6,89 +6,40 @@ paths:
 
 # TypeScript
 
-Use this rule for all TypeScript code. Prefer type safety over shortcuts.
-
-## `type` vs `interface`
-
-- **Utils** (any `utils/` folder — see [project-structure](project-structure.md)): prefer `type` for function argument objects, return shapes, and other local types.
-- **Components** (`*.tsx` with JSX): prefer `interface` for props. Use `type` when the shape is complex (unions, intersections, mapped types, or utility-type compositions).
-- **Elsewhere** (hooks, contexts, schemas): follow the same split — `interface` for simple object shapes used as props/context; `type` for everything else.
-
-- ✅ Good:
-
-  ```typescript
-  // utils
-  type FormatPriceArgs = { value: number; currency?: string }
-  export type FiltersResume = { text: string; segments: string[] }
-
-  // components
-  interface ButtonProps {
-    label: string
-    onPress: VoidFunction
-  }
-
-  type DialogProps = ButtonProps & { variant: 'confirm' | 'delete' }
-  ```
-
-- ❌ Bad:
-
-  ```typescript
-  // utils — avoid interface for simple util shapes
-  interface FormatPriceArgs {
-    value: number
-  }
-
-  // components — avoid type for simple props
-  type ButtonProps = { label: string; onPress: () => void }
-  ```
-
-## Callback types
-
-Prefer `VoidFunction` over `() => void` for zero-argument callbacks that return nothing (event handlers, `onClose`, `onToggle`, etc.).
-
-Use an explicit function type when the callback takes parameters or returns a value.
-
-- ✅ Good:
-
-  ```typescript
-  interface ModalProps {
-    onClose: VoidFunction
-    onSave: (id: string) => void
-  }
-
-  export function useEscapeKey(callback: VoidFunction) {}
-  ```
-
-- ❌ Bad:
-
-  ```typescript
-  interface ModalProps {
-    onClose: () => void
-  }
-  ```
-
 ## Type safety
 
-- Avoid using `any` type. Use proper types, `unknown`, or generics instead.
-- Avoid type assertions (`as Type`). Prefer type guards, proper typing, or type narrowing when possible.
-- When type assertions are necessary, prefer `as const` for literal types or use type guards for runtime safety.
+- Never use `any`. Use the real type, `unknown`, or a generic.
+- Avoid `as Type`. Narrow with a type guard instead. `as const` is fine.
+- Compare with `===` and `!==`.
+- Mark imports used only as types with `type`: `import { type ReactNode, useState } from 'react'`, or `import type { User } from './user'`.
 
-- ✅ Good:
+## `type` or `interface`
 
-  ```typescript
-  function parse(value: unknown): number {
-    if (typeof value === 'number') return value
-    if (typeof value === 'string') return Number(value)
-    throw new Error('Invalid value')
-  }
-  const config = { theme: 'dark', count: 5 } as const
-  ```
+- **Component props and context values:** `interface` for a plain object shape.
+- **Everything else, including utils:** `type`.
+- Unions, intersections, and mapped types always need `type`.
+- Callbacks without arguments or a result are `VoidFunction`, not `() => void`.
 
-- ❌ Bad:
+## Values that may be missing
 
-  ```typescript
-  function parse(value: any): number {
-    return value as number
-  }
-  const config = { theme: 'dark', count: 5 } as { theme: string; count: number }
-  ```
+- Use `?.` only where the type says a value can be `null` or `undefined`. On a value that is always there, it hides bugs.
+- Read arrays by position with `.at()`: `items.at(0)`, `items.at(-1)`. Its type includes `undefined`, so the missing case has to be handled. Use brackets for writing, tuples, and object keys.
+
+## Comments
+
+Do not repeat the code. Comment only what it cannot show: why a workaround, a limit, or an unusual choice is there. Keep existing `TODO` and tech debt comments, and ESLint, Prettier, and TypeScript directives.
+
+```typescript
+// ✅ Good
+const lastOrder = orders.at(-1)
+const city = user.address?.city
+
+function parse(value: unknown): number {
+  if (typeof value === 'number') return value
+  throw new Error('Expected a number')
+}
+
+// ❌ Bad
+const lastOrder = orders[orders.length - 1]
+const parse = (value: any) => value as number
+```

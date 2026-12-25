@@ -14,107 +14,65 @@ Your job is to leave the code with the signature of a senior engineer who knows 
 ## What you remove or fix
 
 ### Generic names
-```python
-# ❌ generic
-def process_data(data): ...
-result = handle_request(req)
-temp = get_value()
 
-# ✅ precise
-def normalize_webhook_payload(raw_event): ...
-lead_context = build_lead_context(lead_id)
-priority_score = calculate_mock_score(context)
+```typescript
+// ❌ Generic
+const processData = (data: Data) => { /* … */ }
+const temp = getValue()
+
+// ✅ Precise
+const normalizeWebhookPayload = (event: WebhookEvent) => { /* … */ }
+const shippingCost = calculateShippingCost(order)
 ```
 
 ### Comments that explain the obvious
-```python
-# ❌ unnecessary
-# Increment the counter
-counter += 1
 
-# Return the user
-return user
+```typescript
+// ❌ Repeats the code
+// Increment the counter
+const nextCount = count + 1
 
-# ✅ useful — explains why, not what
-# Penalty applied after 3 contact attempts with no customer response
-if contact_attempts > 3:
-    score -= PRESSURE_PENALTY
+// ✅ Explains why
+// The provider rejects a fourth attempt for 24 hours
+const canRetry = attempts < MAX_ATTEMPTS
 ```
 
 ### Cosmetic error handling
-```python
-# ❌ does not actually handle anything
-try:
-    result = call_api()
-except Exception as e:
-    print(f"Error: {e}")
-    return None
 
-# ✅ handles with intent
-try:
-    result = call_external_crm_api(lead_id)
-except ExternalApiTimeoutError:
-    logger.warning("crm_api_timeout", lead_id=lead_id)
-    raise LeadContextUnavailable(lead_id)
-except ExternalApiAuthError:
-    logger.error("crm_api_auth_failed")
-    raise
+```typescript
+// ❌ Hides the failure
+try {
+  return await fetchCustomer(customerId)
+} catch (error) {
+  console.log(error)
+  return null
+}
+
+// ✅ Handles what it knows, and lets the rest through
+try {
+  return await fetchCustomer(customerId)
+} catch (error) {
+  if (error instanceof NotFoundError) return null
+  throw error
+}
 ```
+
+Changing which errors are caught changes behavior. If a caller may depend on it, report it instead.
 
 ### Premature abstractions
-```python
-# ❌ generalization nobody will use
-class BaseProcessor(ABC):
-    @abstractmethod
-    def process(self): ...
 
-class DataProcessor(BaseProcessor):
-    def process(self): ...
+```typescript
+// ❌ A base class with one subclass
+abstract class BaseExporter { abstract export(orders: Order[]): string }
+class CsvExporter extends BaseExporter { /* … */ }
 
-# ✅ straight to the point while there is a single case
-def process_partner_snapshot(snapshot: PartnerSnapshot) -> LeadRuntime: ...
+// ✅ Direct, while there is one case
+const exportOrdersToCsv = (orders: Order[]) => { /* … */ }
 ```
 
-### Vague typing
-```python
-# ❌
-def get_lead(id: str) -> dict: ...
-def calculate(data: Any) -> Any: ...
+### The rest
 
-# ✅
-def get_lead(lead_id: UUID) -> LeadRuntime | None: ...
-def calculate_priority_score(context: LeadContext) -> PriorityScore: ...
-```
-
-### Unnecessarily complex logic
-```python
-# ❌ too clever
-result = [x for x in items if x is not None and x.value > 0 and x.status in VALID_STATUSES]
-
-# ✅ readable
-active_items = [
-    item for item in items
-    if item is not None
-    and item.value > 0
-    and item.status in VALID_STATUSES
-]
-```
-
-### Magic constants
-```python
-# ❌
-if score > 100:
-    ...
-time.sleep(5)
-
-# ✅
-MANDATORY_TRIGGER_THRESHOLD = 100
-RECOMPUTE_RETRY_DELAY_SECONDS = 5
-
-if score > MANDATORY_TRIGGER_THRESHOLD:
-    ...
-time.sleep(RECOMPUTE_RETRY_DELAY_SECONDS)
-```
+Fix these as the rules say: vague types ([typescript](../../rules/rcrdk/typescript.md)), magic values and unnamed conditions ([constants-and-variables](../../rules/rcrdk/constants-and-variables.md)), and nested logic ([control-flow](../../rules/rcrdk/control-flow.md)).
 
 ## Process
 

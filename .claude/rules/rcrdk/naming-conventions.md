@@ -4,33 +4,16 @@ paths:
   - '**/*.tsx'
 ---
 
-# Naming Conventions
+# Naming conventions
 
-Use this rule when naming props, constants, and variables. Applies to all TypeScript/JavaScript code.
+- Say what a value is for: `priorityScore`, not `data`, `temp`, or `result2`.
+- Start booleans with `is`, `has`, `can`, `should`, or `show`.
+- Do not name props or variables after reserved words, such as `class`, `default`, or `delete`.
 
-- Avoid using reserved words (JavaScript/TypeScript keywords) when declaring prop and constant names.
-- Use meaningful, descriptive names that clearly indicate purpose and intent.
+```typescript
+// ✅ Good
+const isLoading = status === 'pending'
 
-- ✅ Good:
-
-  ```typescript
-  interface ButtonProps {
-    label: string
-    isDisabled: boolean
-    onPress: VoidFunction
-  }
-  const DEFAULT_PAGE_SIZE = 10
-  const isLoading = status === 'pending'
-  ```
-
-- ❌ Bad:
-
-  ```typescript
-  interface ButtonProps {
-    class: string
-    default: boolean
-    onDelete: VoidFunction
-  }
-  const x = 10
-  const flag = status === 'pending'
-  ```
+// ❌ Bad
+const flag = status === 'pending'
+```

@@ -14,7 +14,7 @@ Write down what Claude needs to know about this project. Two files, both owned b
 ## Steps
 
 1. Read `README.md`, `package.json`, the lockfile, test configuration, and the top-level folders.
-2. Detect the package manager from `packageManager`, then the lockfile. Detect the test runner from `devDependencies`. Use only scripts that exist.
+2. Detect the package manager from `packageManager`, then the lockfile. Detect the test runner from `devDependencies`. Use only scripts that exist. For the GitHub account, suggest what `gh api user --jq .login` prints and ask; do not assume it.
 3. If `.claude/rules/project.md` exists, read it and keep what the user wrote. Show what would change and ask before replacing anything.
 4. Fill in [templates/project.md](templates/project.md) and write it to `.claude/rules/project.md`. Remove sections that do not apply.
 5. If there is an `AGENTS.md` but no `CLAUDE.md`, tell the user: adding `CLAUDE.md` makes Claude stop reading `AGENTS.md` by default. Ask which one to keep.

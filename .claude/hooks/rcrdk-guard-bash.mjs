@@ -2,8 +2,9 @@
 /**
  * PreToolUse hook for Bash.
  *
- * Asks before skipping git hooks or force pushing. It catches mistakes; it is
- * not a security boundary.
+ * Asks before commands that skip git hooks, rewrite or delete remote work,
+ * discard local work, or merge a pull request. It catches mistakes; it is not a
+ * security boundary.
  */
 
 import { realpathSync } from 'node:fs'
@@ -13,6 +14,9 @@ import { fileURLToPath } from 'node:url'
 const NO_VERIFY_REASON = 'This skips git hooks. Confirm only if you asked for it.'
 const OTHER_DIRECTORY_REASON = 'This commits or pushes in a directory or with settings given on the command line. Confirm only if you asked for it.'
 const FORCE_PUSH_REASON = 'This force pushes and can overwrite remote commits. Confirm only if you asked for it.'
+const DELETE_REMOTE_REASON = 'This deletes something on the remote. Confirm only if you asked for it.'
+const DISCARD_REASON = 'This can permanently discard local work. Confirm only if you asked for it.'
+const MERGE_REASON = 'This merges a pull request. Confirm only if you asked for it.'
 
 const SHELLS = new Set(['zsh', 'bash', 'sh'])
 
@@ -35,6 +39,11 @@ const COMMIT_FLAGS_WITH_VALUE = new Set(
 	),
 )
 const PUSH_FLAGS_WITH_VALUE = new Set(['-o', '--push-option', '--repo', '--receive-pack', '--exec'])
+
+const GH_FLAGS_WITH_VALUE = new Set(['-R', '--repo', '--hostname'])
+
+const ALLOW = { decision: 'allow' }
+const ask = (reason) => ({ decision: 'ask', reason })
 
 const HEREDOC_START = /^<<(-?)[ \t]*(?:'([^'\n]+)'|"([^"\n]+)"|\\?([\w.-]+))/
 
@@ -260,6 +269,46 @@ const hasShortFlag = (args, flag, valueFlags) =>
 		return position > 0 && ![...arg.slice(1, position)].some((char) => valueFlags.includes(char))
 	})
 
+/** Git accepts any unique start of a long flag, such as --no-verif. */
+const hasLongFlag = (args, flag, shortest) =>
+	args.some((arg) => arg.startsWith(shortest) && flag.startsWith(arg.split('=')[0]))
+
+/** Subcommands that can discard uncommitted changes or commits that exist nowhere else. */
+const DISCARDS_WORK = {
+	reset: (options) => hasLongFlag(options, '--hard', '--ha'),
+	clean: (options) => {
+		const isForced = hasLongFlag(options, '--force', '--f') || hasShortFlag(options, 'f', 'e')
+		const isDryRun = hasLongFlag(options, '--dry-run', '--d') || hasShortFlag(options, 'n', 'e')
+		return isForced && !isDryRun
+	},
+	branch: (options) => {
+		const isDelete = hasLongFlag(options, '--delete', '--d') || hasShortFlag(options, 'd', 'u')
+		const isForced = hasLongFlag(options, '--force', '--forc') || hasShortFlag(options, 'f', 'u')
+		return hasShortFlag(options, 'D', 'u') || (isDelete && isForced)
+	},
+	checkout: (options) =>
+		options.includes('.') ||
+		options.includes('--') ||
+		hasLongFlag(options, '--force', '--f') ||
+		hasShortFlag(options, 'f', 'bB'),
+	switch: (options) =>
+		hasLongFlag(options, '--discard-changes', '--di') ||
+		hasLongFlag(options, '--force', '--force') ||
+		hasShortFlag(options, 'f', 'cC'),
+	restore: (options) => {
+		const isStaged = hasLongFlag(options, '--staged', '--st') || hasShortFlag(options, 'S', 's')
+		const isWorktree = hasLongFlag(options, '--worktree', '--w') || hasShortFlag(options, 'W', 's')
+		return !isStaged || isWorktree
+	},
+	stash: ([action]) => action === 'drop' || action === 'clear',
+}
+
+const setsHooksPath = (options) => {
+	const position = options.findIndex((option) => option.toLowerCase() === 'core.hookspath')
+	const isRead = options.some((option) => /^(--get.*|get)$/.test(option))
+	return position !== -1 && !isRead && options.length > position + 1
+}
+
 const evaluateGit = (args) => {
 	let rest = args
 	while (rest[0]?.startsWith('-')) rest = rest.slice(GIT_FLAGS_WITH_VALUE.has(rest[0]) ? 2 : 1)
@@ -268,36 +317,72 @@ const evaluateGit = (args) => {
 
 	if (subcommand === 'commit') {
 		const flags = dropFlagValues(options, COMMIT_FLAGS_WITH_VALUE)
-		const skipsHooks = flags.includes('--no-verify') || hasShortFlag(flags, 'n', 'mFCctuS')
-		if (skipsHooks) return { decision: 'ask', reason: NO_VERIFY_REASON }
+		const skipsHooks = hasLongFlag(flags, '--no-verify', '--no-v') || hasShortFlag(flags, 'n', 'mFCctuS')
+		if (skipsHooks) return ask(NO_VERIFY_REASON)
 	}
 
 	if (subcommand === 'push') {
 		const flags = dropFlagValues(options, PUSH_FLAGS_WITH_VALUE)
 		const isForced =
-			flags.some((flag) => /^--(mirror|force(-with-lease(=.*)?)?)$/.test(flag) || /^\+./.test(flag)) ||
-			hasShortFlag(flags, 'f', 'o')
+			flags.some((flag) => /^--(m|for)/.test(flag) || /^\+./.test(flag)) || hasShortFlag(flags, 'f', 'o')
+		const isDelete =
+			flags.some((flag) => /^--(de|pru)/.test(flag) || /^:./.test(flag)) || hasShortFlag(flags, 'd', 'o')
 
-		if (isForced) return { decision: 'ask', reason: FORCE_PUSH_REASON }
-		if (flags.includes('--no-verify')) return { decision: 'ask', reason: NO_VERIFY_REASON }
+		if (isForced) return ask(FORCE_PUSH_REASON)
+		if (isDelete) return ask(DELETE_REMOTE_REASON)
+		if (hasLongFlag(flags, '--no-verify', '--no-v')) return ask(NO_VERIFY_REASON)
 	}
+
+	if (subcommand === 'config' && setsHooksPath(options)) return ask(NO_VERIFY_REASON)
+	if (Object.hasOwn(DISCARDS_WORK, subcommand ?? '') && DISCARDS_WORK[subcommand](options)) return ask(DISCARD_REASON)
 
 	// Permission rules such as Bash(git commit:*) match from the start, so they miss git -C <dir> commit.
 	const hasGlobalFlags = rest.length < args.length
 	const isPublishing = subcommand === 'commit' || subcommand === 'push'
 
-	return hasGlobalFlags && isPublishing
-		? { decision: 'ask', reason: OTHER_DIRECTORY_REASON }
-		: { decision: 'allow' }
+	return hasGlobalFlags && isPublishing ? ask(OTHER_DIRECTORY_REASON) : ALLOW
+}
+
+const getApiMethod = (args) => {
+	const position = args.findIndex((arg) => /^(-X|--method)/.test(arg))
+	if (position === -1) return ''
+
+	const inline = args[position].replace(/^(-X|--method)=?/, '')
+	return (inline || (args[position + 1] ?? '')).toUpperCase()
+}
+
+const evaluateGh = (args) => {
+	const [group, action, ...options] = dropFlagValues(args, GH_FLAGS_WITH_VALUE).filter(
+		(arg, position, all) => !(arg.startsWith('-') && all.slice(0, position).every((previous) => previous.startsWith('-'))),
+	)
+
+	if (group === 'api') {
+		const method = getApiMethod(args)
+		if (method === 'DELETE') return ask(DELETE_REMOTE_REASON)
+		if (method === 'PUT' && [action, ...options].some((arg) => /\/pulls\/\d+\/merge$/.test(arg))) return ask(MERGE_REASON)
+		return ALLOW
+	}
+
+	if (group === 'pr' && action === 'merge') return ask(MERGE_REASON)
+	return action === 'delete' ? ask(DELETE_REMOTE_REASON) : ALLOW
 }
 
 const evaluateWords = (words) => {
-	const [executable, ...args] = stripPrefixes(words)
-	if (!executable) return { decision: 'allow' }
+	const command = stripPrefixes(words)
+	const [executable, ...args] = command
+	if (!executable) return ALLOW
 
 	const name = basename(executable)
 
+	const prefixes = words.slice(0, words.length - command.length)
+	const turnsOffHusky = (name === 'export' ? args : prefixes).includes('HUSKY=0')
+
+	if (turnsOffHusky && (name === 'export' || (name === 'git' && /^(commit|push)$/.test(args[0] ?? '')))) {
+		return ask(NO_VERIFY_REASON)
+	}
+
 	if (name === 'git') return evaluateGit(args)
+	if (name === 'gh') return evaluateGh(args)
 	if (name === 'eval') return evaluateCommand(args.join(' '))
 
 	if (SHELLS.has(name)) {
@@ -305,13 +390,13 @@ const evaluateWords = (words) => {
 		if (flagPosition !== -1) return evaluateCommand(args[flagPosition + 1] ?? '')
 	}
 
-	return { decision: 'allow' }
+	return ALLOW
 }
 
 export const evaluateCommand = (command) => {
 	const results = parseCommands(command).commands.map(evaluateWords)
 
-	return results.find(({ decision }) => decision === 'ask') ?? { decision: 'allow' }
+	return results.find(({ decision }) => decision === 'ask') ?? ALLOW
 }
 
 const readCommand = (input) => {

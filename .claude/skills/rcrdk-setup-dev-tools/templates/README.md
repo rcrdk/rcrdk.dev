@@ -21,4 +21,4 @@ VS Code (`tailwindCSS.classAttributes`) and Prettier (`tailwindAttributes`) use 
 
 ## Updating
 
-When utils DX changes, refresh templates from utils and bump agent-kit.
+When utils DX changes, refresh the templates from utils. Keep these differences: `no-explicit-any` and `eqeqeq` are errors, `eslint` and `typescript` have exact versions, and `.prettierignore` lists `.claude/`.
