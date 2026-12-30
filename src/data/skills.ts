@@ -1,6 +1,6 @@
 import { IconAccessible, IconAdjustments, IconApi, IconArrowsTransferUpDown, IconBell, IconBox, IconBrain, IconBrandAdobeIllustrator, IconBrandAdobePhotoshop, IconBrandAdobeXd, IconBrandApple, IconBrandBootstrap, IconBrandChrome, IconBrandCloudflare, IconBrandCss3, IconBrandDocker, IconBrandFigma, IconBrandFirebase, IconBrandFramerMotion, IconBrandGit, IconBrandGithub, IconBrandGithubCopilot, IconBrandGitlab, IconBrandGoogleMaps, IconBrandHtml5, IconBrandJavascript, IconBrandLaravel, IconBrandMysql, IconBrandNextjs, IconBrandNodejs, IconBrandNotion, IconBrandNpm, IconBrandOpenai, IconBrandPhp, IconBrandPnpm, IconBrandPrisma, IconBrandRadixUi, IconBrandReact, IconBrandReactNative, IconBrandRedux, IconBrandSafari, IconBrandSass, IconBrandSlack, IconBrandStripe, IconBrandSupabase, IconBrandTailwind, IconBrandTrello, IconBrandTypescript, IconBrandVercel, IconBrandVite, IconBrandVscode, IconBrandVue, IconBrandYarn, IconBug, IconBulb, IconCalendar, IconCalendarEvent, IconCarouselHorizontal, IconClock, IconCode, IconComponents, IconCookie, IconDatabase, IconDeviceMobile, IconDragDrop, IconFileText, IconGauge, IconGitCommit, IconGitPullRequest, IconLanguage, IconLayout, IconLayoutSidebar, IconList, IconMail, IconMarkdown, IconMessage, IconNumbers, IconPuzzle, IconRegistered, IconSchool, IconSeo, IconServerCog, IconShieldChevron, IconShieldHalf, IconShoppingCart, IconSitemap, IconSparkles, IconTarget, IconTestPipe, IconTestPipe2, IconTool, IconUpload, IconUsers, IconZoomPan } from '@tabler/icons-react'
 
-import { BrandCursorIcon, EditorConfigIcon, ESLintIcon, ExpoIcon, FastifyIcon, GluestackUIIcon, HttpieIcon, JestIcon, JiraSoftwareIcon, JQueryIcon, LighthouseIcon, MSWIcon, NestJSIcon, PlaywrightIcon, PostgreSQLIcon, PrettierIcon, PuppeteerIcon, ReactHookFormIcon, ReactNativeGestureHandlerIcon, ReactNativeReanimatedIcon, ReactQueryIcon, ReactRouterIcon, ShadcnUIIcon, StitchesIcon, T3EnvIcon, TestingLibraryIcon, TiptapIcon, ZodIcon, ZustandIcon } from '@/components/icons'
+import { BrandGrokIcon, EditorConfigIcon, ESLintIcon, ExpoIcon, FastifyIcon, GluestackUIIcon, HttpieIcon, JestIcon, JiraSoftwareIcon, JQueryIcon, LighthouseIcon, MSWIcon, NestJSIcon, PlaywrightIcon, PostgreSQLIcon, PrettierIcon, PuppeteerIcon, ReactHookFormIcon, ReactNativeGestureHandlerIcon, ReactNativeReanimatedIcon, ReactQueryIcon, ReactRouterIcon, ShadcnUIIcon, StitchesIcon, T3EnvIcon, TestingLibraryIcon, TiptapIcon, ZodIcon, ZustandIcon } from '@/components/icons'
 
 export type SkillCategories = 'front-end' | 'back-end' | 'mobile' | 'apis' | 'libraries' | 'testing-and-tooling' | 'tools' | 'soft-skills'
 
@@ -112,7 +112,7 @@ export const SKILLS_LIST = [
 	{ title: 'PNPM', categories: ['testing-and-tooling'], Icon: IconBrandPnpm, fill: false },
 	{ title: 'Lighthouse', categories: ['testing-and-tooling'], Icon: LighthouseIcon },
 	{ title: 'macOS', categories: ['tools'], Icon: IconBrandApple, fill: false },
-	{ title: 'Cursor', categories: ['tools'], Icon: BrandCursorIcon },
+	{ title: 'Grok Build', categories: ['tools'], Icon: BrandGrokIcon },
 	{ title: 'VSCode', categories: ['tools'], Icon: IconBrandVscode, fill: false },
 	{ title: 'Google Chrome', categories: ['tools'], Icon: IconBrandChrome, fill: false },
 	{ title: 'Safari', categories: ['tools'], Icon: IconBrandSafari, fill: false },
