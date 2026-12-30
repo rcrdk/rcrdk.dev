@@ -61,25 +61,25 @@ The site https://rcrdk.dev is available in English (`en`) and Brazilian Portugue
 Skills below mirror the portfolio site (`src/data/skills.ts`). Grouped by category.
 
 ### Front-end
-JavaScript, TypeScript, React, Next.js, Vue.js, HTML, CSS, Sass, CSS-in-JS, TailwindCSS, PWA, Service Worker, IndexedDB, Local Storage, Session Storage, SSG, SSR, RSC, Server Components, Context API, A11y, i18n, Web Vitals, SEO, Responsive Design, Design Systems, Micro-frontends, single-spa
+React, TypeScript, Next.js, JavaScript, Micro-frontends, single-spa, Design Systems, TailwindCSS, A11y, Web Vitals, PWA, Server Components, RSC, SSR, SSG, Responsive Design, HTML, CSS, Sass, SEO, i18n, Context API, Service Worker, IndexedDB, Local Storage, Session Storage, CSS-in-JS, Vue.js
 
 ### Back-end
-Node.js, Fastify, NestJS, PHP, Laravel, MySQL, PostgreSQL, Redis, Prisma ORM, OpenCart
+Node.js, Fastify, NestJS, PostgreSQL, Prisma ORM, Redis, PHP, Laravel, MySQL, OpenCart
 
 ### Mobile
 React Native, Expo, React Native Reanimated, React Native Gesture Handler, React Native Navigation, React Native Skia
 
 ### APIs and integrations
-APIs Rest, Axios, Auth.js, Supabase, Firebase Firestore, Firebase Storage, Cloudflare R2, Google Maps API, Stripe API, Resend API, GitHub API
+APIs Rest, Axios, Auth.js, Google Maps API, Supabase, Firebase Firestore, Firebase Storage, Stripe API, Cloudflare R2, Resend API, GitHub API
 
 ### Libraries and UI
-Radix UI, shadcn/ui, React Router, React Hook Form, TanStack Query, TanStack Virtual, Framer Motion, CVA, Redux, Zustand, Sonner, Vaul, Swiper, Embla Carousel, Tiptap, Styled Components, Stitches, Bootstrap, React Day Picker, React Number Format, React Zoom Pan Pinch, React Dropzone, DnD Kit, Markdown, Storybook, Gluestack UI, jQuery, Zod, T3 Env, Sentry, day.js, date-fns, CASL RBAC Authorizations, Puppeteer, Turborepo, TSUP
+TanStack Query, React Hook Form, Zod, Radix UI, shadcn/ui, Zustand, React Router, Storybook, TanStack Virtual, DnD Kit, React Zoom Pan Pinch, Framer Motion, CVA, Sentry, Turborepo, CASL RBAC Authorizations, Tiptap, T3 Env, Redux, Sonner, Vaul, Markdown, React Dropzone, React Day Picker, React Number Format, date-fns, day.js, Swiper, Embla Carousel, Styled Components, Puppeteer, TSUP, Gluestack UI, Stitches, Bootstrap, jQuery
 
 ### Testing and tooling
-Unit Testing, Integration Testing, Jest, Vitest, React Testing Library, Playwright, MSW, ESLint, Prettier, EditorConfig, Commitlint / Husky, NPM, Yarn, PNPM, Lighthouse
+Vitest, React Testing Library, Unit Testing, Integration Testing, Jest, Playwright, MSW, ESLint, Prettier, Commitlint / Husky, Lighthouse, PNPM, NPM, Yarn, EditorConfig
 
 ### Tools
-macOS, Grok Build, VSCode, Google Chrome, Safari, Figma, Adobe Photoshop, Adobe Illustrator, Adobe XD, Docker, Git, HTTPie, ChatGPT, Claude, GitHub Copilot, Vercel, GitHub, GitHub Actions, GitHub Pages, GitLab, Notion, Trello, Jira Software, Slack
+GitHub Copilot, Claude, Grok Build, ChatGPT, VSCode, Git, GitHub, GitHub Actions, GitLab, Figma, Jira Software, Docker, Vercel, Google Chrome, Safari, HTTPie, Notion, Slack, Trello, GitHub Pages, macOS, Adobe Photoshop, Adobe Illustrator, Adobe XD
 
 ## Selected projects
 

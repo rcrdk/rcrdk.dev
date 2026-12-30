@@ -20,7 +20,7 @@ const messages = {
 	Contact: {
 		title: 'Chama aí',
 		pagesTitle: 'E aí?',
-		text: "<strong>Quer conversar sobre front-end, produtos ou um novo projeto?</strong> Estou aberto a colaborar em projetos e produtos. Entre em contato pelo <a href='mailto:ricardoakowalski@gmail.com'>ricardoakowalski@gmail.com</a> ou pelas minhas redes sociais.",
+		text: "<strong>Quer conversar sobre front-end, produtos, sobre a vida ou um novo projeto?</strong> Estou aberto a colaborar em projetos e produtos. Entre em contato pelo <a href='mailto:ricardoakowalski@gmail.com'>ricardoakowalski@gmail.com</a> ou pelas minhas redes sociais.",
 		buttons: {
 			linkedin: 'Conecte-se comigo no LinkedIn',
 			github: 'Veja minha atividade e projetos no GitHub',
@@ -149,7 +149,7 @@ const messages = {
 	},
 	Hero: {
 		title: 'Ricardo Augusto Kowalski',
-		text: 'Sou <strong>desenvolvedor front-end sênior</strong>, com mais de {years} anos de experiência em desenvolvimento web e especialização em <strong>React, Next.js e TypeScript</strong>. Atualmente trabalho na <strong>SysMap</strong>, alocado na <strong>Vivo (Telefônica)</strong>, desenvolvendo o <strong>Gov Arch</strong>, microfrontend de governança de arquitetura corporativa.',
+		text: 'Sou <strong>desenvolvedor front-end sênior</strong> movido a café, boas playlists e desafios complexos. Trabalho com web há mais de {years} anos e, nos últimos anos, me especializei em <strong>React, Next.js e TypeScript</strong>, criando aplicações escaláveis e de alta performance com arquitetura sólida e foco em resultado.',
 		buttons: {
 			about: 'Mais sobre mim',
 			scroll: 'Minhas experiências',
@@ -221,6 +221,7 @@ const messages = {
 			'technical-writing': 'Documentação técnica',
 			'continuous-learning': 'Aprendizado contínuo',
 			ownership: 'Ownership',
+			'spec-driven-development': 'Spec-Driven Development',
 			'ai-assisted-development': 'Desenvolvimento assistido por IA',
 		},
 	},
@@ -328,19 +329,13 @@ const messages = {
 				location: 'São Paulo, SP',
 				remoteOrPresencial: 'Remoto',
 				description: [
-					'Principal responsável pelo Front-End do <strong>Gov Arch</strong>, plataforma da <strong>Vivo (Telefônica)</strong> que substitui uma ferramenta externa de governança de arquitetura por uma solução interna, focada nas necessidades do negócio.',
-					'Arquitetura e desenvolvimento do Gov Arch como <strong>microfrontend em React, TypeScript e single-spa</strong>, da migração dos protótipos à integração com os serviços.',
-					'Integração com <strong>APIs REST de microsserviços</strong>, com alinhamento de contratos junto ao Back-End, cache, atualizações otimistas e tratamento de erros.',
-					'Criação de um <strong>mapa interativo de relações</strong>, com conectores, zoom e tela cheia, para facilitar a análise de dependências.',
-					'Integração dos editores de diagramas <strong>draw.io e LikeC4</strong>, com versões, pastas, favoritos e compartilhamento de acesso.',
-					'Desenvolvimento de um <strong>metamodelo configurável</strong>, em que entidades, atributos e relações definem os formulários e as telas do inventário.',
-					'Implementação de <strong>permissões por perfil e por recurso</strong> e de um histórico de auditoria com leitura amigável das mudanças.',
-					'Criação de um <strong>modo mock</strong>, para usar a aplicação sem depender do Back-End.',
+					'Principal responsável pelo Front-End do <strong>Gov Arch</strong>, plataforma da <strong>Vivo (Telefônica)</strong> que substitui uma ferramenta externa de governança de arquitetura.',
+					'Arquitetura e desenvolvimento de um <strong>microfrontend em React, TypeScript e single-spa</strong>, integrado a <strong>APIs REST de microsserviços</strong>.',
+					'Criação de um <strong>mapa interativo de relações</strong> e integração dos editores de diagramas <strong>draw.io e LikeC4</strong>.',
+					'Desenvolvimento de um <strong>metamodelo configurável</strong>, com permissões por perfil e histórico de auditoria.',
+					'<strong>Spec-Driven Development</strong> com <strong>Jira, Azure DevOps e GitHub Copilot</strong>: de tickets a especificações técnicas, com rules e skills próprias para implementar, validar e revisar.',
+					'Trabalho próximo aos times de <strong>Back-End e UX</strong>, dos contratos de API aos testes com usuários internos.',
 					'Testes automatizados com <strong>Vitest e Testing Library</strong>.',
-					'Evolução do produto a partir do processo de <strong>UX e de testes com usuários internos</strong>.',
-					'Transformação de tickets em <strong>especificações técnicas</strong> e escrita de tickets de melhoria para Front-End e Back-End.',
-					'Colaboração com <strong>Back-End e UX</strong>, com apoio de IA para entender o produto de ponta a ponta, investigar problemas e propor correções em APIs, banco de dados, pipelines e Azure DevOps.',
-					'Desenvolvimento assistido por <strong>GitHub Copilot</strong>, com rules e skills próprias para planejamento, implementação, validação e revisão.',
 				],
 			},
 			{

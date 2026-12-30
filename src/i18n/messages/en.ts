@@ -20,7 +20,7 @@ const messages = {
 	Contact: {
 		title: 'Contact me',
 		pagesTitle: "What's up?",
-		text: "<strong>Want to talk about front-end, products or a new project?</strong> I'm open to collaborating on projects and products. Get in touch at <a href='mailto:ricardoakowalski@gmail.com'>ricardoakowalski@gmail.com</a> or through my social media.",
+		text: "<strong>Want to talk about front-end, products, life or a new project?</strong> I'm open to collaborating on projects and products. Get in touch at <a href='mailto:ricardoakowalski@gmail.com'>ricardoakowalski@gmail.com</a> or through my social media.",
 		buttons: {
 			linkedin: 'Connect with me on LinkedIn',
 			github: 'Check out my projects and activities on GitHub',
@@ -149,7 +149,7 @@ const messages = {
 	},
 	Hero: {
 		title: 'Ricardo Augusto Kowalski',
-		text: "I'm a <strong>senior front-end engineer</strong> with over {years} years in web development, specialized in <strong>React, Next.js and TypeScript</strong>. I currently work at <strong>SysMap</strong>, allocated to <strong>Vivo (Telefônica)</strong>, building <strong>Gov Arch</strong>, an enterprise architecture governance micro-frontend.",
+		text: 'I’m a <strong>senior front-end engineer</strong> fueled by coffee, good playlists, and complex challenges. I’ve been working with web development for over {years} years and, in recent years, I’ve specialized in <strong>React, Next.js and TypeScript</strong>, building scalable, high-performance applications with solid architecture and a focus on results.',
 		buttons: {
 			about: 'More about me',
 			scroll: 'My experiences',
@@ -221,6 +221,7 @@ const messages = {
 			'technical-writing': 'Technical Writing',
 			'continuous-learning': 'Continuous Learning',
 			ownership: 'Ownership',
+			'spec-driven-development': 'Spec-Driven Development',
 			'ai-assisted-development': 'AI-assisted development',
 		},
 	},
@@ -328,19 +329,13 @@ const messages = {
 				location: 'São Paulo, SP, Brazil',
 				remoteOrPresencial: 'Remote',
 				description: [
-					'Lead front-end development of <strong>Gov Arch</strong>, a <strong>Vivo (Telefônica)</strong> platform that replaces a third-party architecture governance tool with an in-house solution built around business needs.',
-					'Architect and build Gov Arch as a <strong>React, TypeScript and single-spa micro-frontend</strong>, from prototype migration to service integration.',
-					'Integrate <strong>microservice REST APIs</strong>, aligning contracts with the back-end team and handling caching, optimistic updates and errors.',
-					'Created an <strong>interactive relationship map</strong> with connectors, zoom and full-screen mode to support dependency analysis.',
-					'Integrated the <strong>draw.io and LikeC4</strong> diagram editors, with versions, folders, favorites and access sharing.',
-					'Built a <strong>configurable metamodel</strong> in which entities, attributes and relations drive the inventory forms and screens.',
-					'Implemented <strong>role- and resource-based permissions</strong> and an audit history that presents changes in a readable way.',
-					'Created a <strong>mock mode</strong> to run the application without depending on the back-end.',
+					'Lead front-end development of <strong>Gov Arch</strong>, a <strong>Vivo (Telefônica)</strong> platform that replaces a third-party architecture governance tool.',
+					'Architect and build a <strong>React, TypeScript and single-spa micro-frontend</strong> integrated with <strong>microservice REST APIs</strong>.',
+					'Created an <strong>interactive relationship map</strong> and integrated the <strong>draw.io and LikeC4</strong> diagram editors.',
+					'Built a <strong>configurable metamodel</strong>, with role-based permissions and an audit history.',
+					'<strong>Spec-Driven Development</strong> with <strong>Jira, Azure DevOps and GitHub Copilot</strong>: turn tickets into technical specs, with my own rules and skills to build, validate and review.',
+					'Work closely with the <strong>back-end and UX</strong> teams, from API contracts to testing with internal users.',
 					'Write automated tests with <strong>Vitest and Testing Library</strong>.',
-					'Evolve the product based on <strong>UX work and testing with internal users</strong>.',
-					'Turn tickets into <strong>technical specs</strong> and write improvement tickets for front-end and back-end.',
-					'Collaborate with <strong>back-end and UX</strong>, using AI to understand the product end to end, investigate issues and propose fixes across APIs, databases, pipelines and Azure DevOps.',
-					'Use <strong>GitHub Copilot</strong> with my own rules and skills for planning, implementation, validation and review.',
 				],
 			},
 			{
