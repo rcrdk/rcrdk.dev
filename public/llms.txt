@@ -79,7 +79,7 @@ Radix UI, shadcn/ui, React Router, React Hook Form, TanStack Query, TanStack Vir
 Unit Testing, Integration Testing, Jest, Vitest, React Testing Library, Playwright, MSW, ESLint, Prettier, EditorConfig, Commitlint / Husky, NPM, Yarn, PNPM, Lighthouse
 
 ### Tools
-macOS, Grok Build, VSCode, Google Chrome, Safari, Figma, Adobe Photoshop, Adobe Illustrator, Adobe XD, Docker, Git, HTTPie, ChatGPT, GitHub Copilot, Vercel, GitHub, GitHub Actions, GitHub Pages, GitLab, Notion, Trello, Jira Software, Slack
+macOS, Grok Build, VSCode, Google Chrome, Safari, Figma, Adobe Photoshop, Adobe Illustrator, Adobe XD, Docker, Git, HTTPie, ChatGPT, Claude, GitHub Copilot, Vercel, GitHub, GitHub Actions, GitHub Pages, GitLab, Notion, Trello, Jira Software, Slack
 
 ## Selected projects
 
