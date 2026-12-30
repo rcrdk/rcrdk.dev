@@ -5,6 +5,7 @@ import { Contact } from '@/app/[locale]/(landing)/sections/contact'
 import { Education } from '@/app/[locale]/(landing)/sections/education'
 import { Experiences } from '@/app/[locale]/(landing)/sections/experiences'
 import { Hero } from '@/app/[locale]/(landing)/sections/hero'
+import { Questions } from '@/app/[locale]/(landing)/sections/questions'
 import { Skills } from '@/app/[locale]/(landing)/sections/skills'
 import { Header } from '@/components/common/header'
 import { LazyScreensaver } from '@/components/common/lazy-screensaver'
@@ -97,6 +98,9 @@ export default async function HomePage() {
 
 					<Anchor id="skills" />
 					<Skills />
+
+					<Anchor id="questions" />
+					<Questions />
 
 					<Anchor id="contact" />
 					<Contact />
