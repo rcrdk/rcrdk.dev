@@ -74,6 +74,7 @@ const messages = {
 					"Who else is turning {years} this year? Today is the anniversary of of CSS 1.0! Yaaay! Let's celebrate with styles!",
 			},
 		},
+		backToTop: 'Back to top',
 		lastfm: {
 			title: 'Recently played tracks',
 			button: 'Check out my Apple Music profile',
@@ -144,7 +145,7 @@ const messages = {
 		ariaLabels: {
 			stopGame: 'Stop game',
 			resetGame: 'Reset game progress',
-			showTasks: 'Show game tasks - {taskName}',
+			showTasks: 'Show game tasks',
 		},
 	},
 	Hero: {

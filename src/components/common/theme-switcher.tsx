@@ -15,7 +15,7 @@ const DISABLE_TRANSITIONS_DELAY = 100
 
 export function ThemeSwitcher() {
 	const __ = useTranslations('Default')
-	const { setTheme, theme: currentTheme, resolvedTheme } = useTheme()
+	const { setTheme, theme: currentTheme, systemTheme: deviceTheme } = useTheme()
 	const { onCompleteTask } = useGame()
 
 	const [mounted, setMounted] = useState(false)
@@ -31,20 +31,15 @@ export function ThemeSwitcher() {
 	const getActiveTheme = themesAvailable.find((theme) => theme.mode === currentTheme) ?? systemTheme
 
 	function handleChangeTheme() {
-		const isSystemDarkTheme = resolvedTheme === 'dark'
-
 		document.documentElement.classList.add('disable-transitions')
 
 		onCompleteTask('switch-theme')
 
-		switch (currentTheme) {
-			case 'system':
-				return setTheme(isSystemDarkTheme ? 'light' : 'dark')
-			case 'light':
-				return setTheme('dark')
-			case 'dark':
-				return setTheme('light')
-		}
+		// Starts with the theme that looks different from the device, and ends back in "system"
+		if (currentTheme === 'system') return setTheme(deviceTheme === 'dark' ? 'light' : 'dark')
+		if (currentTheme !== deviceTheme) return setTheme(deviceTheme ?? 'system')
+
+		setTheme('system')
 	}
 
 	useEffect(() => setMounted(true), [])

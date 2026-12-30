@@ -97,7 +97,6 @@ export function Nav({ slot }: Readonly<NavProps>) {
 								trackEvent(ANALYTICS_EVENTS.navClick, { section: item.href.replace('#', '') })
 								scrollToSection(e, item.href)
 							}}
-							aria-controls={item.href}
 							showActive={hoveredHref === item.href}
 							onHoverChange={(hovered) => (hovered ? setHoveredHref(item.href) : undefined)}
 							linkRef={(el) => {

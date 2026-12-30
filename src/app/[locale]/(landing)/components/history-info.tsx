@@ -52,6 +52,7 @@ export function HistoryCommonInfo({ data }: Readonly<HistoryInfoProps>) {
 						as="button"
 						className={cn('sm:hidden', defaultButtonProps.className)}
 						title={__('company.readMore')}
+						aria-expanded={isOpen}
 						onClick={() => setIsOpen(!isOpen)}
 						haptic
 					>

@@ -74,6 +74,7 @@ const messages = {
 					'Quem mais está fazendo {years} anos este ano? Hoje é o aniversário do CSS 1.0! Weee! Dia de comemorar com estilos!',
 			},
 		},
+		backToTop: 'Voltar ao topo',
 		lastfm: {
 			title: 'Últimas músicas tocadas',
 			button: 'Confira meu perfil no Apple Music',
@@ -144,7 +145,7 @@ const messages = {
 		ariaLabels: {
 			stopGame: 'Parar jogo',
 			resetGame: 'Recomeçar progresso do jogo',
-			showTasks: 'Mostrar tarefas do jogo - {taskName}',
+			showTasks: 'Mostrar tarefas do jogo',
 		},
 	},
 	Hero: {

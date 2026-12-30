@@ -18,6 +18,7 @@ export function LocaleSwitcherItem({ title, acronym, isActive, onSelect, itemRef
 			type="button"
 			ref={itemRef}
 			tabIndex={isActive ? -1 : undefined}
+			aria-current={isActive ? 'true' : undefined}
 			className={cn(
 				'group squircle-rounded relative z-10 flex size-8 items-center justify-center rounded-xl transition-[background-color,box-shadow,transform] duration-200 ease-out outline-none select-none',
 				isActive && 'pointer-events-none',
