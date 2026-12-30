@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react'
 
 import { AnimatedContent } from '@/components/animated/animated-content'
 import { HeaderAvatar } from '@/components/common/header-avatar'
-import { LastFmHistory } from '@/components/common/last-fm-history'
 import { LocaleSwitcher } from '@/components/common/locale-switcher'
 import { Nav } from '@/components/common/nav'
 import { ThemeSwitcher } from '@/components/common/theme-switcher'
@@ -88,7 +87,6 @@ function HeaderInset({ animationEnter }: Readonly<HeaderInsetProps>) {
 				<div className="layout:flex-col flex gap-2">
 					<LocaleSwitcher />
 					<ThemeSwitcher />
-					<LastFmHistory />
 					<GameToggle />
 				</div>
 			</Container>
