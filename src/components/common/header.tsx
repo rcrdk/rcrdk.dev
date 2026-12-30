@@ -13,6 +13,7 @@ import { GameToggle } from '@/components/game/dialog/toggle'
 import { Container } from '@/components/ui/container'
 import { ANALYTICS_EVENTS } from '@/config/analytics-events'
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer'
+import { Link } from '@/i18n/navigation'
 import { trackEvent } from '@/lib/track-event'
 import { cn, scrollToSection } from '@/utils'
 
@@ -59,7 +60,7 @@ function HeaderInset({ animationEnter }: Readonly<HeaderInsetProps>) {
 				className="layout:pl-11 layout:pr-0 layout:flex"
 				classNameCenter="layout:flex-col layout:min-h-fit flex items-center justify-between"
 			>
-				<a
+				<Link
 					href="/"
 					className="xs:py-2 xs:pr-4 xs:pl-2 layout:flex-col layout:px-1 layout:pb-2 layout:pt-1 layout:-mt-1 xs:-ml-2 focus-visible:border-accent-blue -ml-1 flex items-center rounded-4xl border border-transparent py-1 pr-2 pl-1"
 					onClick={(e) => {
@@ -80,7 +81,7 @@ function HeaderInset({ animationEnter }: Readonly<HeaderInsetProps>) {
 							<span className="text-accent-blue">.dev</span>
 						</span>
 					</span>
-				</a>
+				</Link>
 
 				<Nav slot="header" />
 

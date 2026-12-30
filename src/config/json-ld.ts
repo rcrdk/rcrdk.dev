@@ -1,5 +1,6 @@
 type GetSiteJsonLdParams = {
 	url: string
+	pageUrl: string
 	name: string
 	description: string
 	jobTitle: string
@@ -10,6 +11,7 @@ type GetSiteJsonLdParams = {
 
 export const getSiteJsonLd = ({
 	url,
+	pageUrl,
 	name,
 	description,
 	jobTitle,
@@ -19,7 +21,7 @@ export const getSiteJsonLd = ({
 }: Readonly<GetSiteJsonLdParams>) => {
 	const personId = `${url}/#person`
 	const websiteId = `${url}/#website`
-	const profileId = `${url}/#profile`
+	const profileId = `${pageUrl}/#profile`
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
@@ -27,7 +29,7 @@ export const getSiteJsonLd = ({
 			{
 				'@type': 'ProfilePage',
 				'@id': profileId,
-				url,
+				url: pageUrl,
 				name,
 				description,
 				inLanguage: locale,
