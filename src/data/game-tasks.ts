@@ -1,26 +1,6 @@
-import type { ReactNode } from 'react'
-
-import { DevToolsGameTaskButton } from '@/components/game/tasks/devtools-task'
-import { NotFoundGameTaskButton } from '@/components/game/tasks/not-found-task'
-import { RandomFactGameTaskButton } from '@/components/game/tasks/random-fact-task'
-import { TetrisGameTaskButton } from '@/components/game/tasks/tetris-task'
 import type { LocalesType } from '@/i18n/config'
 
-export type GameTaskTypes =
-	| 'has-opened-hints'
-	| 'switch-theme'
-	| 'switch-language'
-	| 'now-playing'
-	| 'screensaver'
-	| 'not-found'
-	| 'dev-tools'
-	| 'konami'
-	| 'random-fact'
-	| 'about-me'
-	| 'discover-project'
-	| 'avatar-rain'
-	| 'tetris'
-	| 'rick-rolling'
+export type GameTaskTypes = 'has-opened-hints' | 'switch-theme' | 'switch-language' | 'now-playing' | 'screensaver' | 'not-found' | 'dev-tools' | 'konami' | 'random-fact' | 'about-me' | 'discover-project' | 'avatar-rain' | 'tetris' | 'rick-rolling'
 
 type GameTaskObject = {
 	id: GameTaskTypes
@@ -34,7 +14,6 @@ type GameTaskObject = {
 		hint: Record<LocalesType, string>
 	}
 	points: number
-	button?: ReactNode
 }
 
 export const GAME_TASKS: GameTaskObject[] = [
@@ -154,8 +133,7 @@ export const GAME_TASKS: GameTaskObject[] = [
 			title: { en: 'Are you curious or a game player?', 'pt-br': 'Você é curioso ou um grande jogador?' },
 			hint: {
 				en: "If you are curious about me, I'm happy. If you a game player, I'm happy with you 10 extra points.",
-				'pt-br':
-					'Se você está curioso a meu respeito, fico feliz. Se você é um jogador, fico feliz com seus 10 pontos extras.',
+				'pt-br': 'Se você está curioso a meu respeito, fico feliz. Se você é um jogador, fico feliz com seus 10 pontos extras.',
 			},
 		},
 		points: 10,
@@ -205,8 +183,7 @@ export const GAME_TASKS: GameTaskObject[] = [
 			title: { en: 'Mysterious button', 'pt-br': 'Botão misterioso' },
 			hint: {
 				en: "Find a button that doesn't seems to be... right. Hint: wait some seconds to grab your points.",
-				'pt-br':
-					'Encontre um botão que não parece ser... certo. Dica: aguarde alguns segundos para pegar seus pontos. ',
+				'pt-br': 'Encontre um botão que não parece ser... certo. Dica: aguarde alguns segundos para pegar seus pontos. ',
 			},
 		},
 		toastItem: {
@@ -229,11 +206,9 @@ export const GAME_TASKS: GameTaskObject[] = [
 			title: { en: 'CSS: Cansei de Ser Sexy', 'pt-br': 'CSS: Cansei de Ser Sexy' },
 			hint: {
 				en: "Translated to I'm Tired of Being Sexy, CSS is a 2000's brazilian indie band, and like Cascading Style Sheets, I LOVE IT!",
-				'pt-br':
-					'CSS é uma banda brasileira indie que surgiu nos anos 2000, e assim como Cascading Style Sheets, É BOM DEMAISSSS.',
+				'pt-br': 'CSS é uma banda brasileira indie que surgiu nos anos 2000, e assim como Cascading Style Sheets, É BOM DEMAISSSS.',
 			},
 		},
-		button: <RandomFactGameTaskButton />,
 		points: 10,
 	},
 	{
@@ -250,7 +225,6 @@ export const GAME_TASKS: GameTaskObject[] = [
 				'pt-br': 'Você também ama o front-end? Se não amar eu acho que está doido!',
 			},
 		},
-		button: <DevToolsGameTaskButton />,
 		points: 10,
 	},
 	{
@@ -267,11 +241,9 @@ export const GAME_TASKS: GameTaskObject[] = [
 			title: { en: 'Finally an actual game!', 'pt-br': 'Finalmente um jogo de verdade!' },
 			hint: {
 				en: 'I probably spend more time playing than developing this feature. P.s.: I marked 9,900 points.',
-				'pt-br':
-					'Eu devo ter passado mais tempo jogando do que implementando o jogo. P.s.: Marquei mais de 9.900 pontos.,',
+				'pt-br': 'Eu devo ter passado mais tempo jogando do que implementando o jogo. P.s.: Marquei mais de 9.900 pontos.,',
 			},
 		},
-		button: <TetrisGameTaskButton />,
 		points: 10,
 	},
 	{
@@ -289,6 +261,5 @@ export const GAME_TASKS: GameTaskObject[] = [
 			},
 		},
 		points: 10,
-		button: <NotFoundGameTaskButton />,
 	},
 ]

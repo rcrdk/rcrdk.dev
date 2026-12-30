@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react'
-
 import type { GameTaskTypes } from '@/data/game-tasks'
 
 export interface GameTaskUser {
@@ -9,5 +7,4 @@ export interface GameTaskUser {
 	toastItem: { title: string; hint: string }
 	points: number
 	completed: boolean
-	button?: ReactNode
 }
