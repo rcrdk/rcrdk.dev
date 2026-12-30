@@ -61,6 +61,7 @@ export const getSiteJsonLd = ({
 				},
 				knowsAbout: [
 					'Front-end Development',
+					'Micro-frontends',
 					'React',
 					'Next.js',
 					'TypeScript',
