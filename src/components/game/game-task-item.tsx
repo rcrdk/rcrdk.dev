@@ -1,7 +1,19 @@
-import { memo } from 'react'
+import { memo, type ReactNode } from 'react'
 
+import { DevToolsGameTaskButton } from '@/components/game/tasks/devtools-task'
+import { NotFoundGameTaskButton } from '@/components/game/tasks/not-found-task'
+import { RandomFactGameTaskButton } from '@/components/game/tasks/random-fact-task'
+import { TetrisGameTaskButton } from '@/components/game/tasks/tetris-task'
+import type { GameTaskTypes } from '@/data/game-tasks'
 import type { GameTaskUser } from '@/types/game'
 import { cn } from '@/utils'
+
+const GAME_TASK_BUTTONS: Partial<Record<GameTaskTypes, ReactNode>> = {
+	'random-fact': <RandomFactGameTaskButton />,
+	'dev-tools': <DevToolsGameTaskButton />,
+	tetris: <TetrisGameTaskButton />,
+	'not-found': <NotFoundGameTaskButton />,
+}
 
 interface GameTaskItemProps {
 	task: GameTaskUser
@@ -38,7 +50,7 @@ function GameTaskItemComponent({ task }: Readonly<GameTaskItemProps>) {
 					</span>
 				</div>
 
-				{(!task.completed || task.id === 'tetris') && task.button}
+				{(!task.completed || task.id === 'tetris') && GAME_TASK_BUTTONS[task.id]}
 			</div>
 		</div>
 	)
