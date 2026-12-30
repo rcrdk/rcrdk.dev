@@ -55,6 +55,12 @@ export const getSiteJsonLd = ({
 				description,
 				sameAs,
 				jobTitle,
+				worksFor: {
+					'@type': 'Organization',
+					name: 'SysMap',
+					url: 'https://www.sysmap.com.br',
+					sameAs: 'https://www.linkedin.com/company/sysmap-solutions',
+				},
 				address: {
 					'@type': 'PostalAddress',
 					addressLocality: 'Timbó',
@@ -76,6 +82,7 @@ export const getSiteJsonLd = ({
 					'Web Performance',
 					'Accessibility',
 				],
+				knowsLanguage: ['pt-BR', 'en'],
 				alumniOf: {
 					'@type': 'Organization',
 					name: 'Uniasselvi',
