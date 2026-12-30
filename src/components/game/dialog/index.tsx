@@ -82,7 +82,7 @@ export function GameDialog() {
 								e.currentTarget.blur()
 								onShowGameTasks()
 							}}
-							aria-label={__('ariaLabels.showTasks', { taskName: __('taskButtons.tetris') })}
+							aria-label={__('ariaLabels.showTasks')}
 							haptic
 						>
 							<span className="text-2xl">🫣</span>

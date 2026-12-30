@@ -18,8 +18,6 @@ const FOLLOW_CURSOR_ROTATION_FACTOR = 50
 const FOLLOW_CURSOR_CARD_WIDTH = '400px'
 const FOLLOW_CURSOR_OFFSET_X = -200
 const FOLLOW_CURSOR_OFFSET_Y = -200
-const FOLLOW_CURSOR_Z_INDEX = 40
-const FOLLOW_CURSOR_DURATION = 500
 const SPLIT_TEXT_DELAY = 200
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,7 +42,7 @@ export default async function NotFound() {
 				cardWidth={FOLLOW_CURSOR_CARD_WIDTH}
 				offsetX={FOLLOW_CURSOR_OFFSET_X}
 				offsetY={FOLLOW_CURSOR_OFFSET_Y}
-				className={`pointer-events-none fixed inset-1/2 z-[${FOLLOW_CURSOR_Z_INDEX}] opacity-0 transition-opacity duration-${FOLLOW_CURSOR_DURATION} in-hover:!opacity-100`}
+				className="pointer-events-none fixed inset-1/2 z-40 opacity-0 transition-opacity duration-500 in-hover:!opacity-100"
 			/>
 
 			<NotFoundGameTask />

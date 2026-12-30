@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react'
 
 import { AnimatedContent } from '@/components/animated/animated-content'
 import { HeaderAvatar } from '@/components/common/header-avatar'
-import { LastFmHistory } from '@/components/common/last-fm-history'
 import { LocaleSwitcher } from '@/components/common/locale-switcher'
 import { Nav } from '@/components/common/nav'
 import { ThemeSwitcher } from '@/components/common/theme-switcher'
@@ -74,7 +73,7 @@ function HeaderInset({ animationEnter }: Readonly<HeaderInsetProps>) {
 						<span
 							className={cn(
 								'font-heading xs:text-3xl layout:[writing-mode:vertical-rl] layout:[text-orientation:mixed] layout:rotate-180 layout:pr-[0.15rem] block w-full -translate-y-0.5 text-2xl leading-none font-black tracking-tight transition-all duration-1000',
-								!showLettering && 'layout:-translate-y-full layout:translate-x-0 -translate-x-full opacity-0',
+								!showLettering && 'layout:-translate-y-full layout:opacity-0',
 							)}
 						>
 							rcrdk
@@ -88,7 +87,6 @@ function HeaderInset({ animationEnter }: Readonly<HeaderInsetProps>) {
 				<div className="layout:flex-col flex gap-2">
 					<LocaleSwitcher />
 					<ThemeSwitcher />
-					<LastFmHistory />
 					<GameToggle />
 				</div>
 			</Container>

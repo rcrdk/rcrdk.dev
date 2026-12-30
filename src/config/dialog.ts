@@ -1,7 +1,7 @@
 export const FULLSCREEN_EASE = [0.16, 1, 0.3, 1] as const
 export const FULLSCREEN_ENTER_DURATION_S = 1.2
 export const FULLSCREEN_EXIT_DURATION_S = 0.8
-export const FULLSCREEN_CLOSE_ENTER_DELAY_S = 0.15
+const FULLSCREEN_CLOSE_ENTER_DELAY_S = 0.15
 
 export const dialogCloseMotionProps = {
 	initial: { opacity: 0, scale: 0.85 },

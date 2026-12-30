@@ -1,10 +1,9 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from 'react'
-import { Content, Root, Trigger } from '@radix-ui/react-collapsible'
+import { Content, Root } from '@radix-ui/react-collapsible'
 
 import { cn } from '@/utils'
 
 const Collapsible = Root
-const CollapsibleTrigger = Trigger
 
 const CollapsibleContent = forwardRef<ComponentRef<typeof Content>, ComponentPropsWithoutRef<typeof Content>>(
 	({ className, ...props }, ref) => (
@@ -21,4 +20,4 @@ const CollapsibleContent = forwardRef<ComponentRef<typeof Content>, ComponentPro
 
 CollapsibleContent.displayName = Content.displayName
 
-export { Collapsible, CollapsibleContent, CollapsibleTrigger }
+export { Collapsible, CollapsibleContent }

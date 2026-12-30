@@ -10,7 +10,7 @@ import { Container } from '@/components/ui/container'
 import { Image } from '@/components/ui/image'
 import { useHistoryItemBySlug } from '@/hooks/use-history-item-by-slug'
 
-export const BUTTON_PROPS = {
+const BUTTON_PROPS = {
 	as: 'a',
 	target: '_blank',
 	rel: 'noopener noreferrer',
@@ -53,7 +53,13 @@ export function CompanyProjectsHero({ companySlug }: Readonly<CompanyProjectsHer
 					</div>
 
 					<div className="flex gap-2">
-						<Button {...BUTTON_PROPS} as="button" title={__('company.readMore')} onClick={() => setIsOpen(!isOpen)}>
+						<Button
+							{...BUTTON_PROPS}
+							as="button"
+							title={__('company.readMore')}
+							aria-expanded={isOpen}
+							onClick={() => setIsOpen(!isOpen)}
+						>
 							<IconCirclePlus aria-hidden />
 							<span className="sm:hidden">{__('company.readMore')}</span>
 						</Button>

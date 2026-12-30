@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react'
 import { motion, type Target } from 'motion/react'
 
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer'
+import { cn } from '@/utils'
 
 const DEFAULT_DELAY = 100
 const DEFAULT_DURATION = 0.4
@@ -121,7 +122,7 @@ export function AnimatedSplitText({
 						return (
 							<motion.span
 								key={index}
-								className={reduceMotion ? 'inline-block' : 'inline-block will-change-[transform,opacity]'}
+								className={cn('entrance-animation inline-block', !reduceMotion && 'will-change-[transform,opacity]')}
 								initial={reduceMotion ? to : from}
 								animate={showFinalState ? to : from}
 								transition={{

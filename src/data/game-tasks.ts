@@ -14,9 +14,10 @@ type GameTaskObject = {
 		hint: Record<LocalesType, string>
 	}
 	points: number
+	isHidden?: boolean
 }
 
-export const GAME_TASKS: GameTaskObject[] = [
+export const ALL_GAME_TASKS: GameTaskObject[] = [
 	{
 		id: 'has-opened-hints',
 		icon: '🕵🏼',
@@ -73,6 +74,8 @@ export const GAME_TASKS: GameTaskObject[] = [
 	},
 	{
 		id: 'now-playing',
+		// Last.fm only answers with a Pro subscription. Show it again with the replacement
+		isHidden: true,
 		icon: '🎸',
 		listItem: {
 			title: { en: 'Music lover', 'pt-br': 'Amante de música' },
@@ -263,3 +266,5 @@ export const GAME_TASKS: GameTaskObject[] = [
 		points: 10,
 	},
 ]
+
+export const GAME_TASKS = ALL_GAME_TASKS.filter((task) => !task.isHidden)

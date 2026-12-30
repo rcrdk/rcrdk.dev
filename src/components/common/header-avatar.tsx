@@ -11,8 +11,7 @@ import { AVATAR_RAIN_IMAGES, MAX_FALL_SIZE, useAvatarRain } from '@/hooks/use-av
 import { useGame } from '@/hooks/use-game'
 import { cn } from '@/utils'
 
-const AVATAR_WIDTH = 200
-const AVATAR_HEIGHT = 100
+const AVATAR_SIZE = 200
 const MIN_CLICKS_TO_COMPLETE = 3
 
 interface HeaderAvatarProps {
@@ -58,8 +57,8 @@ export function HeaderAvatar({ className }: Readonly<HeaderAvatarProps>) {
 			<span ref={setAvatarRef} className="relative inline-flex shrink-0">
 				<Image
 					src={avatarPicture}
-					width={AVATAR_WIDTH}
-					height={AVATAR_HEIGHT}
+					width={AVATAR_SIZE}
+					height={AVATAR_SIZE}
 					alt={t('avatarAlt')}
 					className={cn(className, isGameActive && 'cursor-pointer active:scale-95 motion-reduce:active:scale-100')}
 					onClick={handleAvatarClick}

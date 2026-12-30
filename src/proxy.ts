@@ -22,14 +22,12 @@ const isIgnorePagePath = (pathname: string) => {
 	return !isStaticFile
 }
 
-export default async function proxy(request: NextRequest & { ip?: string }) {
+export default async function proxy(request: NextRequest) {
 	// Any Portuguese in `accept-language` wins, which differs from next-intl's own matching
 	if (!request.cookies.has(LOCALE_COOKIE))
 		request.cookies.set(LOCALE_COOKIE, detectLocaleFromAcceptLanguage(request.headers.get('accept-language')))
 
 	const response = handleLocaleRouting(request)
-
-	response.headers.set('x-forwarded-for', request.ip ?? '')
 
 	if (isIgnorePagePath(stripLocalePrefix(request.nextUrl.pathname)))
 		response.headers.set('X-Robots-Tag', NOINDEX_HEADER)

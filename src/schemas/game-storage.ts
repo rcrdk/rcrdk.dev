@@ -1,8 +1,9 @@
 import { z } from 'zod'
 
-import { GAME_TASKS, type GameTaskTypes } from '@/data/game-tasks'
+import { ALL_GAME_TASKS, type GameTaskTypes } from '@/data/game-tasks'
 
-const GAME_TASK_IDS = new Set<string>(GAME_TASKS.map((task) => task.id))
+// Hidden tasks stay valid, so visitors keep the points when a task comes back
+const GAME_TASK_IDS = new Set<string>(ALL_GAME_TASKS.map((task) => task.id))
 
 const isGameTaskType = (value: string): value is GameTaskTypes => GAME_TASK_IDS.has(value)
 

@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { IconArrowUp } from '@tabler/icons-react'
+import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer'
@@ -9,6 +10,7 @@ import { cn, scrollToSection } from '@/utils'
 
 export function ScrollStart() {
 	const ref = useRef<HTMLDivElement>(null)
+	const __ = useTranslations('Default')
 
 	const showButton = useIntersectionObserver(ref, { threshold: 0.1, once: false })
 
@@ -28,6 +30,7 @@ export function ScrollStart() {
 				<Button
 					as="a"
 					href="#about"
+					aria-label={__('backToTop')}
 					variant="discret"
 					className="backdrop-blur-xs"
 					tabIndex={tabIndex}
