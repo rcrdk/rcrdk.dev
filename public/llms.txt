@@ -6,7 +6,7 @@
 
 Ricardo is a senior front-end engineer focused on architecture, performance, accessibility, and AI-powered product experiences. He works primarily in the JavaScript ecosystem (React, Next.js, TypeScript) and complements front-end work with Node.js (Fastify, NestJS) and PHP/Laravel when needed. He uses AI-assisted development in day-to-day workflows and is learning React Native.
 
-The site https://rcrdk.dev is available in English (`en`) and Brazilian Portuguese (`pt-br`).
+The site is available in English (https://rcrdk.dev) and Brazilian Portuguese (https://rcrdk.dev/pt-br).
 
 ## Current role
 
@@ -143,14 +143,9 @@ With Spec-Driven Development: Ricardo turns tickets into technical specs and use
 ### Is Ricardo open to new projects?
 Yes. Ricardo is open to collaborating on projects and products, mainly in front-end. Reach out at ricardoakowalski@gmail.com or on LinkedIn (https://linkedin.com/in/rcrdk).
 
-## Contact and profiles
+## Contact
 
 - **Email:** ricardoakowalski@gmail.com
-- **Website:** https://rcrdk.dev
-- **LinkedIn:** https://linkedin.com/in/rcrdk
-- **GitHub:** https://github.com/rcrdk
-- **Behance:** https://behance.net/rcrdk
-- **Resume folder:** https://drive.google.com/drive/folders/1xZ4LabVNZrWbp6TTgF9_wzu9IpveGkIX?usp=share_link
 
 ## Site structure (https://rcrdk.dev)
 
@@ -160,7 +155,23 @@ Yes. Ricardo is open to collaborating on projects and products, mainly in front-
 - `#skills`: Interactive skills by category
 - `#contact`: Email and social links
 
-## Optional
+## About this file
 
 - This file is generated from site content in `src/i18n/` and `src/data/` and intended for LLM crawlers and assistants answering questions about Ricardo Augusto Kowalski.
 - The portfolio site includes interactive easter eggs and a small in-site game; behavior is not fully described here.
+
+## Links
+
+- [Portfolio](https://rcrdk.dev): experience, education, skills and contact
+- [Portfolio in Portuguese](https://rcrdk.dev/pt-br): the same content in Brazilian Portuguese
+- [Resume](https://drive.google.com/drive/folders/1xZ4LabVNZrWbp6TTgF9_wzu9IpveGkIX?usp=share_link): PDFs in English and Portuguese
+- [LinkedIn](https://linkedin.com/in/rcrdk): career, courses and certifications
+- [GitHub](https://github.com/rcrdk): code and personal projects
+
+## Optional
+
+- [MySide projects](https://rcrdk.dev/projects/myside): Hero Mobile and Hero Desktop
+- [Meu Rosinha projects](https://rcrdk.dev/projects/meu-rosinha): web app, website and online store
+- [Rocketseat projects](https://rcrdk.dev/projects/rocketseat): React, Node.js and React Native studies
+- [Sou Digital projects](https://rcrdk.dev/projects/sou-digital): websites and web apps built for clients
+- [Behance](https://behance.net/rcrdk): visual projects
