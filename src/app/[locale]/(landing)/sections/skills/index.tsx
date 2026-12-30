@@ -14,8 +14,6 @@ import { useResizeObserver } from '@/hooks/use-resize-observer'
 import { trackEvent } from '@/lib/track-event'
 import { SkillCategoryButton } from './category-button'
 
-const SOFT_SKILLS_CATEGORY: SkillCategories = 'soft-skills'
-
 const SOFT_SKILL_TRANSLATION_KEYS = new Set<string>([
 	'communication',
 	'team-collaboration',
@@ -31,6 +29,9 @@ const SOFT_SKILL_TRANSLATION_KEYS = new Set<string>([
 
 type SkillCategoryOption = { id: SkillCategories; title: string }
 
+const getSkillsByCategory = (category: SkillCategories) =>
+	SKILLS_LIST.filter((item) => (item.categories as readonly SkillCategories[]).includes(category))
+
 const toCategoryOptions = (value: unknown): SkillCategoryOption[] => (Array.isArray(value) ? value : [])
 
 export function Skills() {
@@ -45,9 +46,7 @@ export function Skills() {
 	const contentRef = useRef<HTMLDivElement | null>(null)
 	const [contentHeight, setContentHeight] = useState<number | null>(null)
 
-	const skills = SKILLS_LIST.filter((item) =>
-		(item.categories as readonly SkillCategories[]).includes(selectedCategory),
-	)
+	const inactiveCategories = categories.filter((category) => category.id !== selectedCategory)
 
 	const updateHeight = useCallback(() => {
 		const content = contentRef.current
@@ -64,8 +63,7 @@ export function Skills() {
 	}
 
 	function getSkillLabel(skill: SkillItem) {
-		const isSoftSkill = selectedCategory === SOFT_SKILLS_CATEGORY && SOFT_SKILL_TRANSLATION_KEYS.has(skill.title)
-		if (!isSoftSkill) return undefined
+		if (!SOFT_SKILL_TRANSLATION_KEYS.has(skill.title)) return undefined
 
 		return __(`softSkills.${skill.title}`)
 	}
@@ -105,8 +103,21 @@ export function Skills() {
 					className="h-[var(--height)] [transition:height_500ms_ease]"
 					style={{ '--height': containerHeight }}
 				>
-					<SkillsList skills={skills} contentRef={contentRef} getLabel={getSkillLabel} />
+					<SkillsList skills={getSkillsByCategory(selectedCategory)} contentRef={contentRef} getLabel={getSkillLabel} />
 				</div>
+
+				{/* Keeps every category in the HTML, for search engines and AI assistants */}
+				{inactiveCategories.map((category) => (
+					<div key={category.id} hidden>
+						<h3>{category.title}</h3>
+
+						<ul>
+							{getSkillsByCategory(category.id).map((skill) => (
+								<li key={skill.title}>{getSkillLabel(skill) ?? skill.title}</li>
+							))}
+						</ul>
+					</div>
+				))}
 			</AnimatedContent>
 		</Section>
 	)
