@@ -38,12 +38,18 @@ importers:
       '@radix-ui/react-dialog':
         specifier: 1.1.6
         version: 1.1.6(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@radix-ui/react-dropdown-menu':
+        specifier: 2.1.12
+        version: 2.1.12(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@radix-ui/react-hover-card':
         specifier: 1.1.6
         version: 1.1.6(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@t3-oss/env-nextjs':
         specifier: 0.13.0
         version: 0.13.0(arktype@2.1.20)(typescript@5.7.3)(zod@4.6.7)
+      '@tabler/icons-react':
+        specifier: 3.36.1
+        version: 3.36.1(react@19.2.6)
       '@tanstack/react-query':
         specifier: 5.74.4
         version: 5.74.4(react@19.2.6)
@@ -53,6 +59,9 @@ importers:
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
+      clsx:
+        specifier: 2.1.1
+        version: 2.1.1
       dayjs:
         specifier: 1.11.13
         version: 1.11.13
@@ -86,6 +95,9 @@ importers:
       swiper:
         specifier: 12.2.0
         version: 12.2.0
+      tailwind-merge:
+        specifier: 3.0.1
+        version: 3.0.1
       tailwindcss:
         specifier: 4.1.4
         version: 4.1.4
@@ -114,15 +126,9 @@ importers:
       '@radix-ui/react-avatar':
         specifier: 1.1.7
         version: 1.1.7(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-dropdown-menu':
-        specifier: 2.1.12
-        version: 2.1.12(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@radix-ui/react-tooltip':
         specifier: 1.2.4
         version: 1.2.4(@types/react-dom@19.2.3(@types/react@19.2.15))(@types/react@19.2.15)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@tabler/icons-react':
-        specifier: 3.36.1
-        version: 3.36.1(react@19.2.6)
       '@tailwindcss/postcss':
         specifier: 4.1.4
         version: 4.1.4
@@ -150,9 +156,6 @@ importers:
       baseline-browser-mapping:
         specifier: ^2.11.35
         version: 2.11.35
-      clsx:
-        specifier: 2.1.1
-        version: 2.1.1
       eslint:
         specifier: 9.20.1
         version: 9.20.1(jiti@2.6.1)
@@ -195,9 +198,6 @@ importers:
       prettier-plugin-tailwindcss:
         specifier: 0.6.11
         version: 0.6.11(@ianvs/prettier-plugin-sort-imports@4.4.0(prettier@3.4.2))(prettier@3.4.2)
-      tailwind-merge:
-        specifier: 3.0.1
-        version: 3.0.1
       typescript:
         specifier: '5'
         version: 5.7.3

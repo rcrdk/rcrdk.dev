@@ -110,10 +110,6 @@ export function Button<T extends ElementType = 'button'>({
 	}
 
 	const classNames = cn(baseVariants({ variant, size, icon }), className)
-	const isButtonOrAnchor = Component === 'button' || Component === 'a'
 
-	if (isButtonOrAnchor) return <Component {...props} className={classNames} onClick={handleClick} />
-
-	// @ts-expect-error - Component is a valid React element type
-	return <Component {...props} className={classNames} />
+	return <Component {...props} className={classNames} onClick={handleClick} />
 }

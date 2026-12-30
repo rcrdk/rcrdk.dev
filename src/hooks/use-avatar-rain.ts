@@ -8,7 +8,7 @@ import { useSoundEffect } from '@/hooks/use-sound-effect'
 
 export const AVATAR_RAIN_IMAGES: StaticImageData[] = [avatarPicture]
 
-export const MIN_FALL_SIZE = 16
+const MIN_FALL_SIZE = 16
 export const MAX_FALL_SIZE = 64
 
 const MIN_FALL_DURATION_MS = 1400
