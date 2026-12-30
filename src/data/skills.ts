@@ -1,4 +1,4 @@
-import { IconAccessible, IconAdjustments, IconApi, IconArrowsTransferUpDown, IconBell, IconBox, IconBrain, IconBrandAdobeIllustrator, IconBrandAdobePhotoshop, IconBrandAdobeXd, IconBrandApple, IconBrandBootstrap, IconBrandChrome, IconBrandCloudflare, IconBrandCss3, IconBrandDocker, IconBrandFigma, IconBrandFirebase, IconBrandFramerMotion, IconBrandGit, IconBrandGithub, IconBrandGithubCopilot, IconBrandGitlab, IconBrandGoogleMaps, IconBrandHtml5, IconBrandJavascript, IconBrandLaravel, IconBrandMysql, IconBrandNextjs, IconBrandNodejs, IconBrandNotion, IconBrandNpm, IconBrandOpenai, IconBrandPhp, IconBrandPnpm, IconBrandPrisma, IconBrandRadixUi, IconBrandReact, IconBrandReactNative, IconBrandRedux, IconBrandSafari, IconBrandSass, IconBrandSlack, IconBrandStripe, IconBrandSupabase, IconBrandTailwind, IconBrandTrello, IconBrandTypescript, IconBrandVercel, IconBrandVite, IconBrandVscode, IconBrandVue, IconBrandYarn, IconBug, IconBulb, IconCalendar, IconCalendarEvent, IconCarouselHorizontal, IconClock, IconCode, IconComponents, IconCookie, IconDatabase, IconDeviceMobile, IconDragDrop, IconFileText, IconGauge, IconGitCommit, IconGitPullRequest, IconLanguage, IconLayout, IconLayoutSidebar, IconList, IconListCheck, IconMail, IconMarkdown, IconMessage, IconNumbers, IconPuzzle, IconRegistered, IconSchool, IconSeo, IconServerCog, IconShieldChevron, IconShieldHalf, IconShoppingCart, IconSitemap, IconSparkles, IconTarget, IconTestPipe, IconTestPipe2, IconTool, IconUpload, IconUsers, IconZoomPan } from '@tabler/icons-react'
+import { IconAccessible, IconAdjustments, IconApi, IconArrowsTransferUpDown, IconBell, IconBox, IconBrain, IconBrandAdobeIllustrator, IconBrandAdobePhotoshop, IconBrandAdobeXd, IconBrandApple, IconBrandAzure, IconBrandBootstrap, IconBrandChrome, IconBrandCloudflare, IconBrandCss3, IconBrandDocker, IconBrandFigma, IconBrandFirebase, IconBrandFramerMotion, IconBrandGit, IconBrandGithub, IconBrandGithubCopilot, IconBrandGitlab, IconBrandGoogleMaps, IconBrandHtml5, IconBrandJavascript, IconBrandLaravel, IconBrandMysql, IconBrandNextjs, IconBrandNodejs, IconBrandNotion, IconBrandNpm, IconBrandOpenai, IconBrandPhp, IconBrandPnpm, IconBrandPrisma, IconBrandRadixUi, IconBrandReact, IconBrandReactNative, IconBrandRedux, IconBrandSafari, IconBrandSass, IconBrandSlack, IconBrandStripe, IconBrandSupabase, IconBrandTailwind, IconBrandTrello, IconBrandTypescript, IconBrandVercel, IconBrandVite, IconBrandVscode, IconBrandVue, IconBrandYarn, IconBug, IconBulb, IconCalendar, IconCalendarEvent, IconCarouselHorizontal, IconClock, IconCode, IconComponents, IconCookie, IconDatabase, IconDeviceMobile, IconDragDrop, IconFileText, IconGauge, IconGitCommit, IconGitPullRequest, IconHierarchy3, IconLanguage, IconLayout, IconLayoutSidebar, IconList, IconListCheck, IconMail, IconMarkdown, IconMessage, IconNumbers, IconPackage, IconPalette, IconPuzzle, IconRegistered, IconSchema, IconSchool, IconSeo, IconServerCog, IconShieldChevron, IconShieldHalf, IconShoppingCart, IconSitemap, IconSparkles, IconTarget, IconTestPipe, IconTestPipe2, IconTool, IconUpload, IconUsers, IconZoomPan } from '@tabler/icons-react'
 
 import { BrandClaudeIcon, BrandGrokIcon, EditorConfigIcon, ESLintIcon, ExpoIcon, FastifyIcon, GluestackUIIcon, HttpieIcon, JestIcon, JiraSoftwareIcon, JQueryIcon, LighthouseIcon, MSWIcon, NestJSIcon, PlaywrightIcon, PostgreSQLIcon, PrettierIcon, PuppeteerIcon, ReactHookFormIcon, ReactNativeGestureHandlerIcon, ReactNativeReanimatedIcon, ReactQueryIcon, ReactRouterIcon, ShadcnUIIcon, StitchesIcon, T3EnvIcon, TestingLibraryIcon, TiptapIcon, ZodIcon, ZustandIcon } from '@/components/icons'
 
@@ -63,6 +63,8 @@ export const SKILLS_LIST = [
 	{ title: 'TanStack Query', categories: ['libraries'], Icon: ReactQueryIcon },
 	{ title: 'React Hook Form', categories: ['libraries'], Icon: ReactHookFormIcon },
 	{ title: 'Zod', categories: ['libraries'], Icon: ZodIcon },
+	{ title: 'Mística', categories: ['libraries'], Icon: IconPalette, fill: false },
+	{ title: 'Vanilla Extract', categories: ['libraries'], Icon: IconBrandCss3, fill: false },
 	{ title: 'Radix UI', categories: ['libraries'], Icon: IconBrandRadixUi, fill: false },
 	{ title: 'shadcn/ui', categories: ['libraries'], Icon: ShadcnUIIcon },
 	{ title: 'Zustand', categories: ['libraries'], Icon: ZustandIcon },
@@ -103,6 +105,7 @@ export const SKILLS_LIST = [
 	{ title: 'Jest', categories: ['testing-and-tooling'], Icon: JestIcon },
 	{ title: 'Playwright', categories: ['testing-and-tooling'], Icon: PlaywrightIcon },
 	{ title: 'MSW', categories: ['testing-and-tooling'], Icon: MSWIcon },
+	{ title: 'Webpack', categories: ['testing-and-tooling'], Icon: IconPackage, fill: false },
 	{ title: 'ESLint', categories: ['testing-and-tooling'], Icon: ESLintIcon },
 	{ title: 'Prettier', categories: ['testing-and-tooling'], Icon: PrettierIcon },
 	{ title: 'Commitlint / Husky', categories: ['testing-and-tooling'], Icon: IconGitCommit, fill: false },
@@ -111,17 +114,20 @@ export const SKILLS_LIST = [
 	{ title: 'NPM', categories: ['testing-and-tooling'], Icon: IconBrandNpm, fill: false },
 	{ title: 'Yarn', categories: ['testing-and-tooling'], Icon: IconBrandYarn, fill: false },
 	{ title: 'EditorConfig', categories: ['testing-and-tooling'], Icon: EditorConfigIcon },
-	{ title: 'GitHub Copilot', categories: ['tools'], Icon: IconBrandGithubCopilot, fill: false },
 	{ title: 'Claude', categories: ['tools'], Icon: BrandClaudeIcon },
 	{ title: 'Grok Build', categories: ['tools'], Icon: BrandGrokIcon },
 	{ title: 'ChatGPT', categories: ['tools'], Icon: IconBrandOpenai, fill: false },
+	{ title: 'GitHub Copilot', categories: ['tools'], Icon: IconBrandGithubCopilot, fill: false },
 	{ title: 'VSCode', categories: ['tools'], Icon: IconBrandVscode, fill: false },
 	{ title: 'Git', categories: ['tools'], Icon: IconBrandGit, fill: false },
 	{ title: 'GitHub', categories: ['tools'], Icon: IconBrandGithub, fill: false },
 	{ title: 'GitHub Actions', categories: ['tools'], Icon: IconBrandGithub, fill: false },
 	{ title: 'GitLab', categories: ['tools'], Icon: IconBrandGitlab, fill: false },
 	{ title: 'Figma', categories: ['tools'], Icon: IconBrandFigma, fill: false },
+	{ title: 'draw.io', categories: ['tools'], Icon: IconSchema, fill: false },
+	{ title: 'LikeC4', categories: ['tools'], Icon: IconHierarchy3, fill: false },
 	{ title: 'Jira Software', categories: ['tools'], Icon: JiraSoftwareIcon },
+	{ title: 'Azure DevOps', categories: ['tools'], Icon: IconBrandAzure, fill: false },
 	{ title: 'Docker', categories: ['tools'], Icon: IconBrandDocker, fill: false },
 	{ title: 'Vercel', categories: ['tools'], Icon: IconBrandVercel, fill: false },
 	{ title: 'Google Chrome', categories: ['tools'], Icon: IconBrandChrome, fill: false },
