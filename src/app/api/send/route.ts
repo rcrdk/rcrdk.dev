@@ -1,8 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 import { UMAMI_SEND_URL } from '@/config/umami'
+import { env } from '@/lib/env'
+import { umamiEventSchema } from '@/schemas/umami'
 import { getRequestClientIp } from '@/utils'
 
+const MAX_BODY_LENGTH = 10_000
+const INVALID_EVENT_MESSAGE = 'Invalid analytics event.'
 const UPSTREAM_ERROR_MESSAGE = 'Could not forward the analytics event.'
 
 const FORWARDED_HEADER_NAMES = [
@@ -29,9 +33,20 @@ const appendClientLocationHeaders = (request: NextRequest, headers: Record<strin
 	}
 }
 
+const isOwnEvent = (body: string) => {
+	if (body.length > MAX_BODY_LENGTH) return false
+
+	const parsed = umamiEventSchema.safeParse(body)
+
+	return parsed.success && parsed.data.payload.website === env.NEXT_PUBLIC_UMAMI_WEBSITE_ID
+}
+
 export async function POST(request: NextRequest) {
 	try {
 		const body = await request.text()
+
+		if (!isOwnEvent(body)) return NextResponse.json({ message: INVALID_EVENT_MESSAGE }, { status: 400 })
+
 		const clientIp = getRequestClientIp(request)
 		const headers: Record<string, string> = {}
 
