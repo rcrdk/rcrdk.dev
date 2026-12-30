@@ -1,17 +1,15 @@
 import type { MetadataRoute } from 'next'
 
-import { env } from '@/lib/env'
+import { CONTENT_UPDATED_AT } from '@/config/dates'
+import { getLanguageAlternates, getLocalizedUrl } from '@/config/metadata'
+import { routing } from '@/i18n/routing'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const baseUrl = env.NEXT_PUBLIC_APP_URL
-	const now = new Date().toISOString()
-
-	return [
-		{
-			url: baseUrl,
-			lastModified: now,
-			changeFrequency: 'monthly',
-			priority: 1,
-		},
-	]
+	return routing.locales.map((locale) => ({
+		url: getLocalizedUrl('/', locale),
+		lastModified: CONTENT_UPDATED_AT,
+		changeFrequency: 'monthly',
+		priority: 1,
+		alternates: { languages: getLanguageAlternates('/') },
+	}))
 }

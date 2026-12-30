@@ -22,5 +22,4 @@ export const buildGameTasks = ({ locale, tasksCompleted }: BuildGameTasksParams)
 		},
 		points: task.points,
 		completed: tasksCompleted.includes(task.id),
-		button: task.button,
 	}))

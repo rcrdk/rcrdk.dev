@@ -1,5 +1,8 @@
 import { isLeapYearCheck } from '@/lib/dayjs'
 
+// Update by hand only when the visible content changes. Used by the sitemap and the structured data.
+export const CONTENT_UPDATED_AT = '2026-12-30'
+
 export const DATES = {
 	bithday: '03-03',
 	careerBirthday: '05-02',

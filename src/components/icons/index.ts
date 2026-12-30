@@ -1,5 +1,6 @@
 export { AppleMusicIcon } from '@/components/icons/apple-music-icon'
-export { BrandCursorIcon } from '@/components/icons/cursor-icon'
+export { BrandClaudeIcon } from '@/components/icons/claude-icon'
+export { BrandGrokIcon } from '@/components/icons/grok-icon'
 export { EditorConfigIcon } from '@/components/icons/editor-config-icon'
 export { ESLintIcon } from '@/components/icons/eslint-icon'
 export { ExpoIcon } from '@/components/icons/expo-icon'

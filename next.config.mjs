@@ -5,6 +5,10 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	reactCompiler: true,
+	experimental: {
+		// The persisted Turbopack cache kept serving old CSS after globals.css changed, locally and on Vercel.
+		turbopackFileSystemCacheForBuild: false,
+	},
 	images: {
 		qualities: [100, 75],
 		remotePatterns: [

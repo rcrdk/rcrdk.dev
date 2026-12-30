@@ -1,6 +1,6 @@
 # Ricardo Augusto Kowalski
 
-> Senior front-end engineer with 13+ years in web development, specializing in TypeScript, React, Next.js, and front-end architecture. Builds scalable PWAs, SaaS products, and AI-integrated web applications. Based in Timbó, Santa Catarina, Brazil. Open to senior front-end roles. Portfolio: https://rcrdk.dev
+> Senior front-end engineer with 13+ years in web development, specializing in TypeScript, React, Next.js, and front-end architecture. Builds scalable PWAs, SaaS products, and AI-integrated web applications. Based in Timbó, Santa Catarina, Brazil. Open to collaborating on projects and products. Portfolio: https://rcrdk.dev
 
 ## Summary
 
@@ -8,18 +8,24 @@ Ricardo is a senior front-end engineer focused on architecture, performance, acc
 
 The site https://rcrdk.dev is available in English (`en`) and Brazilian Portuguese (`pt-br`).
 
-## Last role
+## Current role
 
-- **Senior Front-End Engineer at MySide** (2025 – 2026, remote, Florianópolis, SC, Brazil), most recent position
-- **Company:** Brazilian real estate startup, https://myside.com.br
-- **Main product:** **Hero**, an internal AI-powered assistant used daily by 40+ Personal Shoppers for real estate service and negotiation workflows
-- **Stack highlights:** React 19, Next.js 15 (App Router), TypeScript, TanStack Query, Radix UI, shadcn/ui, TailwindCSS, PWA, Service Workers, IndexedDB, Google Maps API, Auth.js, Sentry, Jest, Vitest, React Testing Library
-- **Deliverables:** Hero Mobile (PWA with AI chat, offline-first, IndexedDB conversation history) and Hero Desktop (Google Maps property search, negotiation pipeline, presentation tools)
+- **Senior Front-End Engineer at SysMap** (2026 – Present, remote, São Paulo, SP, Brazil), allocated to Vivo (Telefônica)
+- **Main product:** **Gov Arch**, an in-house enterprise architecture governance platform that replaces a third-party tool
+- **Role:** leads front-end development
+- **Stack highlights:** React, TypeScript, single-spa, Webpack, TanStack Query, React Hook Form, Zod, Vitest, Testing Library
+- **Deliverables:** Gov Arch micro-frontend integrated with microservice REST APIs, interactive relationship map, draw.io and LikeC4 diagram editors, metamodel-driven forms, role- and resource-based permissions, audit history
 
 ## Work experience
 
-### MySide: Senior Front-End Engineer (2025 – 2026)
-- Hero: internal product for 40+ Personal Shoppers in real estate workflows, lean startup squad
+### SysMap: Senior Front-End Engineer (2026 – Present)
+- Lead front-end development of Gov Arch, allocated to Vivo (Telefônica)
+- React, TypeScript and single-spa micro-frontend integrated with microservice REST APIs
+- Product evolves through UX work and testing with internal users
+- GitHub Copilot with custom rules and skills for planning, implementation, validation and review
+
+### MySide: Mid-Senior Front-End Engineer (2025 – 2026)
+- Hero: internal product for 40+ Personal Shoppers in real estate workflows, lean startup squad, https://myside.com.br
 - Front-end architecture ownership with React 19, Next.js 15, TypeScript
 - Mobile PWA (AI chat, property search, pipeline, offline IndexedDB) and desktop app (Google Maps, client presentations)
 - AI product features, PM/Designer collaboration, AI-assisted engineering through QA and CI/CD
@@ -32,7 +38,7 @@ The site https://rcrdk.dev is available in English (`en`) and Brazilian Portugue
 - Supported 1,200+ subscribers; WhatsApp module and catalog expansion
 - Contributed to visual identity rebranding
 
-### Sou Digital: Front-End / Full-Stack Developer (2013 – 2025, on-site → remote)
+### Sou Digital: Front-End / Full-Stack Developer (2013 – 2024, on-site → remote)
 - Websites, landing pages, web apps, e-commerce, proprietary CMS, https://sou.digital
 - 200+ delivered projects for national and international clients
 - HTML, CSS, Sass, JavaScript, jQuery, Webpack; PHP, Laravel, MySQL, OpenCart on full-stack work
@@ -55,25 +61,25 @@ The site https://rcrdk.dev is available in English (`en`) and Brazilian Portugue
 Skills below mirror the portfolio site (`src/data/skills.ts`). Grouped by category.
 
 ### Front-end
-JavaScript, TypeScript, React, Next.js, Vue.js, HTML, CSS, Sass, CSS-in-JS, TailwindCSS, PWA, Service Worker, IndexedDB, Local Storage, Session Storage, SSG, SSR, RSC, Server Components, Context API, A11y, i18n, Web Vitals, SEO, Responsive Design, Design Systems
+React, TypeScript, Next.js, JavaScript, Micro-frontends, single-spa, Design Systems, TailwindCSS, A11y, Web Vitals, PWA, Server Components, RSC, SSR, SSG, Responsive Design, HTML, CSS, Sass, SEO, i18n, Context API, Service Worker, IndexedDB, Local Storage, Session Storage, CSS-in-JS, Vue.js
 
 ### Back-end
-Node.js, Fastify, NestJS, PHP, Laravel, MySQL, PostgreSQL, Redis, Prisma ORM, OpenCart
+Node.js, Fastify, NestJS, PostgreSQL, Prisma ORM, Redis, PHP, Laravel, MySQL, OpenCart
 
 ### Mobile
 React Native, Expo, React Native Reanimated, React Native Gesture Handler, React Native Navigation, React Native Skia
 
 ### APIs and integrations
-APIs Rest, Axios, Auth.js, Supabase, Firebase Firestore, Firebase Storage, Cloudflare R2, Google Maps API, Stripe API, Resend API, GitHub API
+APIs Rest, Axios, Auth.js, Google Maps API, Supabase, Firebase Firestore, Firebase Storage, Stripe API, Cloudflare R2, Resend API, GitHub API
 
 ### Libraries and UI
-Radix UI, shadcn/ui, React Router, React Hook Form, TanStack Query, TanStack Virtual, Framer Motion, CVA, Redux, Zustand, Sonner, Vaul, Swiper, Embla Carousel, Tiptap, Styled Components, Stitches, Bootstrap, React Day Picker, React Number Format, React Zoom Pan Pinch, React Dropzone, DnD Kit, Markdown, Storybook, Gluestack UI, jQuery, Zod, T3 Env, Sentry, day.js, date-fns, CASL RBAC Authorizations, Puppeteer, Turborepo, TSUP
+TanStack Query, React Hook Form, Zod, Mística, Vanilla Extract, Radix UI, shadcn/ui, Zustand, React Router, Storybook, TanStack Virtual, DnD Kit, React Zoom Pan Pinch, Framer Motion, CVA, Sentry, Turborepo, CASL RBAC Authorizations, Tiptap, T3 Env, Redux, Sonner, Vaul, Markdown, React Dropzone, React Day Picker, React Number Format, date-fns, day.js, Swiper, Embla Carousel, Styled Components, Puppeteer, TSUP, Gluestack UI, Stitches, Bootstrap, jQuery
 
 ### Testing and tooling
-Unit Testing, Integration Testing, Jest, Vitest, React Testing Library, Playwright, MSW, ESLint, Prettier, EditorConfig, Commitlint / Husky, NPM, Yarn, PNPM, Lighthouse
+Vitest, React Testing Library, Unit Testing, Integration Testing, Jest, Playwright, MSW, Webpack, ESLint, Prettier, Commitlint / Husky, Lighthouse, PNPM, NPM, Yarn, EditorConfig
 
 ### Tools
-macOS, Cursor, VSCode, Google Chrome, Safari, Figma, Adobe Photoshop, Adobe Illustrator, Adobe XD, Docker, Git, HTTPie, ChatGPT, Vercel, GitHub, GitHub Actions, GitHub Pages, GitLab, Notion, Trello, Jira Software, Slack
+Claude, Grok Build, ChatGPT, GitHub Copilot, VSCode, Git, GitHub, GitHub Actions, GitLab, Figma, draw.io, LikeC4, Jira Software, Azure DevOps, Docker, Vercel, Google Chrome, Safari, HTTPie, Notion, Slack, Trello, GitHub Pages, macOS, Adobe Photoshop, Adobe Illustrator, Adobe XD
 
 ## Selected projects
 
@@ -107,7 +113,7 @@ Representative work: corporate sites and web apps in Laravel/PHP, often with Boo
 - **Career start:** 2013-05-02 (first professional front-end role)
 - **Background:** Self-taught path from The Sims modding/Blogger themes → Delphi (2011) → professional web development (2013)
 - **Interests:** Music (wide playlists), reading, series and Brazilian telenovelas, nostalgia-driven media
-- **Open to work:** Senior front-end engineer roles in product teams
+- **Open to:** collaborating on front-end projects and products
 
 ## Professional interests
 
@@ -116,6 +122,26 @@ Representative work: corporate sites and web apps in Laravel/PHP, often with Boo
 - Design systems, component architecture, and maintainable codebases
 - AI-integrated product experiences and AI-assisted engineering
 - Collaboration with innovative teams; continuous learning (including React Native)
+
+## Questions and answers
+
+### Who is Ricardo Augusto Kowalski?
+Ricardo Augusto Kowalski is a senior front-end engineer with 13+ years of web development experience, specialized in React, Next.js and TypeScript, based in Timbó, Santa Catarina, Brazil.
+
+### Where does Ricardo work now?
+At SysMap, since September 2026, allocated to Vivo (Telefônica). Ricardo leads front-end development of Gov Arch, an enterprise architecture governance platform.
+
+### Which technologies does Ricardo work with?
+Mainly React, Next.js, TypeScript, single-spa and TanStack Query. Ricardo also has experience with Node.js, PHP and Laravel.
+
+### Does Ricardo have experience with micro-frontends?
+Yes. Gov Arch is a React, TypeScript and single-spa micro-frontend integrated with microservice REST APIs.
+
+### How does Ricardo use AI in development?
+With Spec-Driven Development: Ricardo turns tickets into technical specs and uses GitHub Copilot, with custom rules and skills, to plan, build, test and review code. Technical decisions and final validation stay with Ricardo.
+
+### Is Ricardo open to new projects?
+Yes. Ricardo is open to collaborating on projects and products, mainly in front-end. Reach out at ricardoakowalski@gmail.com or on LinkedIn (https://linkedin.com/in/rcrdk).
 
 ## Contact and profiles
 

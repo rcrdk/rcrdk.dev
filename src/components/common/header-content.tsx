@@ -1,13 +1,13 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 
 import avatarPicture from '@/assets/avatar.jpg'
 import { LocaleSwitcher } from '@/components/common/locale-switcher'
 import { Container } from '@/components/ui/container'
 import { useScrollHeader } from '@/hooks/use-scroll-header'
+import { Link } from '@/i18n/navigation'
 import { cn } from '@/utils'
 
 export function HeaderContent() {

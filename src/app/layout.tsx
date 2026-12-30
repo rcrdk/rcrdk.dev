@@ -11,9 +11,10 @@ import { UmamiAnalytics } from '@/components/analytics/umami'
 import { KonamiCodeGameTask } from '@/components/game/tasks/konami-code-task'
 import { LocaleGameTask } from '@/components/game/tasks/locale-task'
 import { Providers } from '@/components/providers'
-import { FULL_DATES } from '@/config/dates'
+import { CONTENT_UPDATED_AT, FULL_DATES } from '@/config/dates'
 import { getSiteJsonLd } from '@/config/json-ld'
 import { LINKS } from '@/config/links'
+import { getLocalizedUrl } from '@/config/metadata'
 import { getCurrentLocale } from '@/i18n/get-current-locale'
 import { yearsFromThen } from '@/lib/dayjs'
 import { env } from '@/lib/env'
@@ -35,6 +36,7 @@ export const viewport: Viewport = {
 	initialScale: 1,
 	maximumScale: 1,
 	userScalable: false,
+	colorScheme: 'light dark',
 	themeColor: [
 		{ media: '(prefers-color-scheme: dark)', color: '#000000' },
 		{ media: '(prefers-color-scheme: light)', color: '#ffffff' },
@@ -48,12 +50,14 @@ export default async function RootLayout({ children }: Readonly<RootLayoutProps>
 
 	const jsonLd = getSiteJsonLd({
 		url: env.NEXT_PUBLIC_APP_URL,
+		pageUrl: getLocalizedUrl('/', locale),
 		name: 'Ricardo Augusto Kowalski',
 		description: __('description', { years: yearsFromThen(FULL_DATES.careerBirthday) }),
 		jobTitle: __('jobTitle'),
 		image: `${env.NEXT_PUBLIC_APP_URL}${profilePicture.src}`,
 		sameAs: [LINKS.github, LINKS.behance, LINKS.linkedIn],
 		locale,
+		dateModified: CONTENT_UPDATED_AT,
 	})
 
 	return (

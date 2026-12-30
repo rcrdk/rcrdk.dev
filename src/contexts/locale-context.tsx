@@ -6,6 +6,8 @@ import { NextIntlClientProvider } from 'next-intl'
 
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, locales, type LocalesType } from '@/i18n/config'
 import { loadMessages, prefetchMessages, seedMessageCache } from '@/i18n/load-messages'
+import { getPathname } from '@/i18n/navigation'
+import { stripLocalePrefix } from '@/i18n/strip-locale-prefix'
 
 interface LocaleContextValue {
 	locale: LocalesType
@@ -13,6 +15,14 @@ interface LocaleContextValue {
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null)
+
+// Replaces the URL without navigating: a navigation would remount the layout and reset the game
+const replaceLocaleInUrl = (locale: LocalesType) => {
+	const { pathname, search, hash } = window.location
+	const localizedPathname = getPathname({ href: stripLocalePrefix(pathname), locale })
+
+	window.history.replaceState(null, '', `${localizedPathname}${search}${hash}`)
+}
 
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
@@ -48,6 +58,7 @@ export function LocaleProvider({ children, initialLocale, initialMessages }: Rea
 			const nextMessages = await loadMessages(nextLocale)
 			setActiveLocale(nextLocale)
 			setMessages(nextMessages)
+			replaceLocaleInUrl(nextLocale)
 		},
 		[displayLocale],
 	)

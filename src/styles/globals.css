@@ -33,6 +33,12 @@
 }
 
 @layer base {
+	/* `only light` opts out of Safari's Adaptive Dark Mode. `!important` beats the inline value set by next-themes. */
+	:root[data-mode='light'],
+	.disable-themes {
+		color-scheme: only light !important;
+	}
+
 	::selection {
 		@apply bg-accent-blue/10 text-accent-blue dark:bg-accent-blue/80 dark:text-white;
 	}

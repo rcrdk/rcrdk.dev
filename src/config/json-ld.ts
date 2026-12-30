@@ -1,25 +1,29 @@
 type GetSiteJsonLdParams = {
 	url: string
+	pageUrl: string
 	name: string
 	description: string
 	jobTitle: string
 	image: string
 	sameAs: string[]
 	locale: string
+	dateModified: string
 }
 
 export const getSiteJsonLd = ({
 	url,
+	pageUrl,
 	name,
 	description,
 	jobTitle,
 	image,
 	sameAs,
 	locale,
+	dateModified,
 }: Readonly<GetSiteJsonLdParams>) => {
 	const personId = `${url}/#person`
 	const websiteId = `${url}/#website`
-	const profileId = `${url}/#profile`
+	const profileId = `${pageUrl}/#profile`
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
@@ -27,10 +31,11 @@ export const getSiteJsonLd = ({
 			{
 				'@type': 'ProfilePage',
 				'@id': profileId,
-				url,
+				url: pageUrl,
 				name,
 				description,
 				inLanguage: locale,
+				dateModified,
 				mainEntity: { '@id': personId },
 				isPartOf: { '@id': websiteId },
 			},
@@ -53,6 +58,12 @@ export const getSiteJsonLd = ({
 				description,
 				sameAs,
 				jobTitle,
+				worksFor: {
+					'@type': 'Organization',
+					name: 'SysMap',
+					url: 'https://www.sysmap.com.br',
+					sameAs: 'https://www.linkedin.com/company/sysmap-solutions',
+				},
 				address: {
 					'@type': 'PostalAddress',
 					addressLocality: 'Timbó',
@@ -61,6 +72,7 @@ export const getSiteJsonLd = ({
 				},
 				knowsAbout: [
 					'Front-end Development',
+					'Micro-frontends',
 					'React',
 					'Next.js',
 					'TypeScript',
@@ -74,6 +86,7 @@ export const getSiteJsonLd = ({
 					'Web Performance',
 					'Accessibility',
 				],
+				knowsLanguage: ['pt-BR', 'en'],
 				alumniOf: {
 					'@type': 'Organization',
 					name: 'Uniasselvi',

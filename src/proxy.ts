@@ -1,8 +1,12 @@
 import type { NextRequest } from 'next/server'
-import { NextResponse } from 'next/server'
+import createMiddleware from 'next-intl/middleware'
 
-import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE } from '@/i18n/config'
+import { LOCALE_COOKIE } from '@/i18n/config'
 import { detectLocaleFromAcceptLanguage } from '@/i18n/detect-locale'
+import { routing } from '@/i18n/routing'
+import { stripLocalePrefix } from '@/i18n/strip-locale-prefix'
+
+const handleLocaleRouting = createMiddleware(routing)
 
 const NOINDEX_HEADER = 'noindex, nofollow, noarchive'
 const STATIC_FILE_EXTENSION = /\.(avif|gif|ico|jpe?g|pdf|png|svg|webp)$/i
@@ -19,20 +23,16 @@ const isIgnorePagePath = (pathname: string) => {
 }
 
 export default async function proxy(request: NextRequest & { ip?: string }) {
-	const response = NextResponse.next()
+	// Any Portuguese in `accept-language` wins, which differs from next-intl's own matching
+	if (!request.cookies.has(LOCALE_COOKIE))
+		request.cookies.set(LOCALE_COOKIE, detectLocaleFromAcceptLanguage(request.headers.get('accept-language')))
+
+	const response = handleLocaleRouting(request)
 
 	response.headers.set('x-forwarded-for', request.ip ?? '')
 
-	if (isIgnorePagePath(request.nextUrl.pathname)) response.headers.set('X-Robots-Tag', NOINDEX_HEADER)
-
-	if (!request.cookies.has(LOCALE_COOKIE)) {
-		const locale = detectLocaleFromAcceptLanguage(request.headers.get('accept-language'))
-		response.cookies.set(LOCALE_COOKIE, locale, {
-			path: '/',
-			maxAge: LOCALE_COOKIE_MAX_AGE,
-			sameSite: 'lax',
-		})
-	}
+	if (isIgnorePagePath(stripLocalePrefix(request.nextUrl.pathname)))
+		response.headers.set('X-Robots-Tag', NOINDEX_HEADER)
 
 	return response
 }

@@ -1,24 +1,12 @@
-import { cookies, headers } from 'next/headers'
 import { IntlErrorCode } from 'next-intl'
 import { getRequestConfig } from 'next-intl/server'
 
-import { isValidLocale, LOCALE_COOKIE } from './config'
-import { detectLocaleFromAcceptLanguage } from './detect-locale'
+import { defaultLocale, isValidLocale } from './config'
 import { loadMessages } from './load-messages'
 
-const resolveLocale = async (cookieLocale: string | undefined) => {
-	if (isValidLocale(cookieLocale)) return cookieLocale
-
-	const headerStore = await headers()
-	const detectedLocale = detectLocaleFromAcceptLanguage(headerStore.get('accept-language'))
-
-	return detectedLocale
-}
-
-export default getRequestConfig(async () => {
-	const cookieStore = await cookies()
-	const cookieLocale = cookieStore.get(LOCALE_COOKIE)?.value
-	const locale = await resolveLocale(cookieLocale)
+export default getRequestConfig(async ({ requestLocale }) => {
+	const urlLocale = await requestLocale
+	const locale = isValidLocale(urlLocale) ? urlLocale : defaultLocale
 
 	return {
 		locale,
