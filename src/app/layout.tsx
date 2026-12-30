@@ -11,7 +11,7 @@ import { UmamiAnalytics } from '@/components/analytics/umami'
 import { KonamiCodeGameTask } from '@/components/game/tasks/konami-code-task'
 import { LocaleGameTask } from '@/components/game/tasks/locale-task'
 import { Providers } from '@/components/providers'
-import { FULL_DATES } from '@/config/dates'
+import { CONTENT_UPDATED_AT, FULL_DATES } from '@/config/dates'
 import { getSiteJsonLd } from '@/config/json-ld'
 import { LINKS } from '@/config/links'
 import { getLocalizedUrl } from '@/config/metadata'
@@ -56,6 +56,7 @@ export default async function RootLayout({ children }: Readonly<RootLayoutProps>
 		image: `${env.NEXT_PUBLIC_APP_URL}${profilePicture.src}`,
 		sameAs: [LINKS.github, LINKS.behance, LINKS.linkedIn],
 		locale,
+		dateModified: CONTENT_UPDATED_AT,
 	})
 
 	return (

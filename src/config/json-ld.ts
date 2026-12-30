@@ -7,6 +7,7 @@ type GetSiteJsonLdParams = {
 	image: string
 	sameAs: string[]
 	locale: string
+	dateModified: string
 }
 
 export const getSiteJsonLd = ({
@@ -18,6 +19,7 @@ export const getSiteJsonLd = ({
 	image,
 	sameAs,
 	locale,
+	dateModified,
 }: Readonly<GetSiteJsonLdParams>) => {
 	const personId = `${url}/#person`
 	const websiteId = `${url}/#website`
@@ -33,6 +35,7 @@ export const getSiteJsonLd = ({
 				name,
 				description,
 				inLanguage: locale,
+				dateModified,
 				mainEntity: { '@id': personId },
 				isPartOf: { '@id': websiteId },
 			},
