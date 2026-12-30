@@ -32,7 +32,7 @@ I'm **Ricardo Augusto Kowalski**, a senior front-end engineer from Timbó, Santa
 - **Data and forms:** REST APIs, TanStack Query, React Hook Form, Zod
 - **Testing:** Vitest, Jest, React Testing Library
 - **Back-end:** Node.js, Fastify, NestJS, PHP, Laravel, MySQL
-- **AI-assisted development:** GitHub Copilot with my own rules and skills, and [agent-kit](https://github.com/rcrdk/agent-kit), an open kit of skills, rules and review agents
+- **AI-assisted development:** Claude, Grok Build and GitHub Copilot with my own rules and skills, and [agent-kit](https://github.com/rcrdk/agent-kit), an open kit of skills, rules and review agents
 
 ## 🎓 Education
 

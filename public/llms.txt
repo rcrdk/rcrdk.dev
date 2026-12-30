@@ -138,7 +138,7 @@ Mainly React, Next.js, TypeScript, single-spa and TanStack Query. Ricardo also h
 Yes. Gov Arch is a React, TypeScript and single-spa micro-frontend integrated with microservice REST APIs.
 
 ### How does Ricardo use AI in development?
-With Spec-Driven Development: Ricardo turns tickets into technical specs and uses GitHub Copilot, with custom rules and skills, to plan, build, test and review code. Technical decisions and final validation stay with Ricardo.
+With Spec-Driven Development: Ricardo writes technical specs and uses Claude, Grok Build and GitHub Copilot, with custom rules and skills, to plan, build, test and review code. Technical decisions and final validation stay with Ricardo.
 
 ### Is Ricardo open to new projects?
 Yes. Ricardo is open to collaborating on projects and products, mainly in front-end. Reach out at ricardoakowalski@gmail.com or on LinkedIn (https://linkedin.com/in/rcrdk).
