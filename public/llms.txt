@@ -123,6 +123,26 @@ Representative work: corporate sites and web apps in Laravel/PHP, often with Boo
 - AI-integrated product experiences and AI-assisted engineering
 - Collaboration with innovative teams; continuous learning (including React Native)
 
+## Questions and answers
+
+### Who is Ricardo Augusto Kowalski?
+Ricardo Augusto Kowalski is a senior front-end engineer with 13+ years of web development experience, specialized in React, Next.js and TypeScript, based in Timbó, Santa Catarina, Brazil.
+
+### Where does Ricardo work now?
+At SysMap, since September 2026, allocated to Vivo (Telefônica). Ricardo leads front-end development of Gov Arch, an enterprise architecture governance platform.
+
+### Which technologies does Ricardo work with?
+Mainly React, Next.js, TypeScript, single-spa and TanStack Query. Ricardo also has experience with Node.js, PHP and Laravel.
+
+### Does Ricardo have experience with micro-frontends?
+Yes. Gov Arch is a React, TypeScript and single-spa micro-frontend integrated with microservice REST APIs.
+
+### How does Ricardo use AI in development?
+With Spec-Driven Development: Ricardo turns tickets into technical specs and uses GitHub Copilot, with custom rules and skills, to plan, build, test and review code. Technical decisions and final validation stay with Ricardo.
+
+### Is Ricardo open to new projects?
+Yes. Ricardo is open to collaborating on projects and products, mainly in front-end. Reach out at ricardoakowalski@gmail.com or on LinkedIn (https://linkedin.com/in/rcrdk).
+
 ## Contact and profiles
 
 - **Email:** ricardoakowalski@gmail.com
