@@ -331,8 +331,8 @@ const messages = {
 				description: [
 					'Lead front-end development of <strong>Gov Arch</strong>, a <strong>Vivo (Telefônica)</strong> platform that replaces a third-party architecture governance tool.',
 					'Architect and build a <strong>React, TypeScript and single-spa micro-frontend</strong> integrated with <strong>microservice REST APIs</strong>.',
-					'Created an <strong>interactive relationship map</strong> and integrated the <strong>draw.io and LikeC4</strong> diagram editors.',
-					'Built a <strong>configurable metamodel</strong>, with role-based permissions and an audit history.',
+					'Built the <strong>architecture inventory</strong>: each record follows a <strong>configurable metamodel</strong> and links to others in an <strong>interactive relationship map</strong>.',
+					'Integrated the <strong>draw.io and LikeC4</strong> diagram editors, role-based permissions and an audit history.',
 					'<strong>Spec-Driven Development</strong> with <strong>Jira, Azure DevOps and GitHub Copilot</strong>: turn tickets into technical specs, with my own rules and skills to build, validate and review.',
 					'Work closely with the <strong>back-end and UX</strong> teams, from API contracts to testing with internal users.',
 					'Write automated tests with <strong>Vitest and Testing Library</strong>.',

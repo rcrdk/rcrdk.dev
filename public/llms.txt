@@ -73,13 +73,13 @@ React Native, Expo, React Native Reanimated, React Native Gesture Handler, React
 APIs Rest, Axios, Auth.js, Google Maps API, Supabase, Firebase Firestore, Firebase Storage, Stripe API, Cloudflare R2, Resend API, GitHub API
 
 ### Libraries and UI
-TanStack Query, React Hook Form, Zod, Radix UI, shadcn/ui, Zustand, React Router, Storybook, TanStack Virtual, DnD Kit, React Zoom Pan Pinch, Framer Motion, CVA, Sentry, Turborepo, CASL RBAC Authorizations, Tiptap, T3 Env, Redux, Sonner, Vaul, Markdown, React Dropzone, React Day Picker, React Number Format, date-fns, day.js, Swiper, Embla Carousel, Styled Components, Puppeteer, TSUP, Gluestack UI, Stitches, Bootstrap, jQuery
+TanStack Query, React Hook Form, Zod, Mística, Vanilla Extract, Radix UI, shadcn/ui, Zustand, React Router, Storybook, TanStack Virtual, DnD Kit, React Zoom Pan Pinch, Framer Motion, CVA, Sentry, Turborepo, CASL RBAC Authorizations, Tiptap, T3 Env, Redux, Sonner, Vaul, Markdown, React Dropzone, React Day Picker, React Number Format, date-fns, day.js, Swiper, Embla Carousel, Styled Components, Puppeteer, TSUP, Gluestack UI, Stitches, Bootstrap, jQuery
 
 ### Testing and tooling
-Vitest, React Testing Library, Unit Testing, Integration Testing, Jest, Playwright, MSW, ESLint, Prettier, Commitlint / Husky, Lighthouse, PNPM, NPM, Yarn, EditorConfig
+Vitest, React Testing Library, Unit Testing, Integration Testing, Jest, Playwright, MSW, Webpack, ESLint, Prettier, Commitlint / Husky, Lighthouse, PNPM, NPM, Yarn, EditorConfig
 
 ### Tools
-GitHub Copilot, Claude, Grok Build, ChatGPT, VSCode, Git, GitHub, GitHub Actions, GitLab, Figma, Jira Software, Docker, Vercel, Google Chrome, Safari, HTTPie, Notion, Slack, Trello, GitHub Pages, macOS, Adobe Photoshop, Adobe Illustrator, Adobe XD
+Claude, Grok Build, ChatGPT, GitHub Copilot, VSCode, Git, GitHub, GitHub Actions, GitLab, Figma, draw.io, LikeC4, Jira Software, Azure DevOps, Docker, Vercel, Google Chrome, Safari, HTTPie, Notion, Slack, Trello, GitHub Pages, macOS, Adobe Photoshop, Adobe Illustrator, Adobe XD
 
 ## Selected projects
 

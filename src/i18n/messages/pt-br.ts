@@ -331,8 +331,8 @@ const messages = {
 				description: [
 					'Principal responsável pelo Front-End do <strong>Gov Arch</strong>, plataforma da <strong>Vivo (Telefônica)</strong> que substitui uma ferramenta externa de governança de arquitetura.',
 					'Arquitetura e desenvolvimento de um <strong>microfrontend em React, TypeScript e single-spa</strong>, integrado a <strong>APIs REST de microsserviços</strong>.',
-					'Criação de um <strong>mapa interativo de relações</strong> e integração dos editores de diagramas <strong>draw.io e LikeC4</strong>.',
-					'Desenvolvimento de um <strong>metamodelo configurável</strong>, com permissões por perfil e histórico de auditoria.',
+					'Criação do <strong>inventário de arquitetura</strong>: cada registro segue um <strong>metamodelo configurável</strong> e se liga a outros em um <strong>mapa interativo de relações</strong>.',
+					'Integração dos editores de diagramas <strong>draw.io e LikeC4</strong>, permissões por perfil e histórico de auditoria.',
 					'<strong>Spec-Driven Development</strong> com <strong>Jira, Azure DevOps e GitHub Copilot</strong>: de tickets a especificações técnicas, com rules e skills próprias para implementar, validar e revisar.',
 					'Trabalho próximo aos times de <strong>Back-End e UX</strong>, dos contratos de API aos testes com usuários internos.',
 					'Testes automatizados com <strong>Vitest e Testing Library</strong>.',
