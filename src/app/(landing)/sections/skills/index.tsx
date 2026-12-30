@@ -26,6 +26,7 @@ const SOFT_SKILL_TRANSLATION_KEYS = new Set<string>([
 	'technical-writing',
 	'continuous-learning',
 	'ownership',
+	'spec-driven-development',
 	'ai-assisted-development',
 ])
 
