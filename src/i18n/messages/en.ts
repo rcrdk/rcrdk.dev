@@ -298,7 +298,7 @@ const messages = {
 					'Architect and build a <strong>React, TypeScript and single-spa micro-frontend</strong> integrated with <strong>microservice REST APIs</strong>.',
 					'Built the <strong>architecture inventory</strong>: each record follows a <strong>configurable metamodel</strong> and links to others in an <strong>interactive relationship map</strong>.',
 					'Integrated the <strong>draw.io and LikeC4</strong> diagram editors, role-based permissions and an audit history.',
-					'<strong>Spec-Driven Development</strong> with <strong>Jira, Azure DevOps and GitHub Copilot</strong>: turn tickets into technical specs, with my own rules and skills to build, validate and review.',
+					'<strong>Spec-Driven Development</strong> with <strong>Jira, Azure DevOps and GitHub Copilot</strong>: from technical specs and planning to code, tests and review, with my own rules and skills.',
 					'Work closely with the <strong>back-end and UX</strong> teams, from API contracts to testing with internal users.',
 					'Write automated tests with <strong>Vitest and Testing Library</strong>.',
 				],

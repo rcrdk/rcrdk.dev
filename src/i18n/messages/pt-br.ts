@@ -298,7 +298,7 @@ const messages = {
 					'Arquitetura e desenvolvimento de um <strong>microfrontend em React, TypeScript e single-spa</strong>, integrado a <strong>APIs REST de microsserviços</strong>.',
 					'Criação do <strong>inventário de arquitetura</strong>: cada registro segue um <strong>metamodelo configurável</strong> e se liga a outros em um <strong>mapa interativo de relações</strong>.',
 					'Integração dos editores de diagramas <strong>draw.io e LikeC4</strong>, permissões por perfil e histórico de auditoria.',
-					'<strong>Spec-Driven Development</strong> com <strong>Jira, Azure DevOps e GitHub Copilot</strong>: de tickets a especificações técnicas, com rules e skills próprias para implementar, validar e revisar.',
+					'<strong>Spec-Driven Development</strong> com <strong>Jira, Azure DevOps e GitHub Copilot</strong>: de especificações técnicas e planejamento a código, testes e revisão, com rules e skills próprias.',
 					'Trabalho próximo aos times de <strong>Back-End e UX</strong>, dos contratos de API aos testes com usuários internos.',
 					'Testes automatizados com <strong>Vitest e Testing Library</strong>.',
 				],
