@@ -117,7 +117,7 @@ export function AnimatedContent({
 	return (
 		<MotionDiv
 			ref={ref}
-			className={cn(keepWillChange && 'will-change-transform', className)}
+			className={cn('entrance-animation', keepWillChange && 'will-change-transform', className)}
 			data-state={state}
 			initial={initial}
 			animate={showFinalState ? IN_VIEW_ANIMATION : undefined}

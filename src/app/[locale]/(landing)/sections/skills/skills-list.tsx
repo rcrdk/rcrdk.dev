@@ -23,12 +23,13 @@ interface SkillsListProps {
 
 export function SkillsList({ skills, contentRef, getLabel }: Readonly<SkillsListProps>) {
 	return (
-		<MotionDiv layout className="xs:gap-2 flex flex-wrap gap-1 md:gap-3">
+		<MotionDiv layout className="entrance-animation xs:gap-2 flex flex-wrap gap-1 md:gap-3">
 			<div ref={contentRef} className="xs:gap-2 flex flex-wrap gap-1 md:gap-3">
 				{skills.map((item, index) => (
 					<MotionDiv
 						key={item.title}
 						layout
+						className="entrance-animation"
 						{...ITEM_ANIMATION}
 						transition={{ ...DEFAULT_MOTION_SPRING_CONFIG, delay: index * DELAY_INCREMENT }}
 					>

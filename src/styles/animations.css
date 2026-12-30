@@ -244,3 +244,12 @@
 		}
 	}
 }
+
+/* Entrance animations run only in the desktop layout. The initial state set by Motion is inline, so it needs `!important`. */
+@media (width < 70rem) or (height < 35rem) or (prefers-reduced-motion: reduce) {
+	.entrance-animation {
+		opacity: 1 !important;
+		transform: none !important;
+		will-change: auto !important;
+	}
+}
