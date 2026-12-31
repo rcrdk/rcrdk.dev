@@ -1,11 +1,12 @@
+import { locale as getRootLocale } from 'next/root-params'
 import { IntlErrorCode } from 'next-intl'
 import { getRequestConfig } from 'next-intl/server'
 
 import { defaultLocale, isValidLocale } from './config'
 import { loadMessages } from './load-messages'
 
-export default getRequestConfig(async ({ requestLocale }) => {
-	const urlLocale = await requestLocale
+export default getRequestConfig(async ({ locale: requestedLocale }) => {
+	const urlLocale = requestedLocale ?? (await getRootLocale())
 	const locale = isValidLocale(urlLocale) ? urlLocale : defaultLocale
 
 	return {
