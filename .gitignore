@@ -36,6 +36,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Written by `next dev` when an AI agent runs it. CLAUDE.md is the guide of this project
+/AGENTS.md
+
 # pwa
 **/public/sw.js
 
