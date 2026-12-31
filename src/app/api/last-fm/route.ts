@@ -4,6 +4,7 @@ import { LAST_FM_CONFIG } from '@/config/last-fm'
 import { env } from '@/lib/env'
 import { lastFmResponseSchema } from '@/schemas/last-fm'
 
+const TEN_MINUTES = 60 * 10
 const NOW_PLAYING_LABEL = 'Now Playing'
 const UNKNOWN_COVER = ''
 const INTERNAL_ERROR_MESSAGE = 'Internal server error.'
@@ -13,7 +14,7 @@ export async function GET() {
 	try {
 		const lastPlayedTracksUrl = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${env.LASTFM_USERNAME}&api_key=${env.LASTFM_API_KEY}&format=json&limit=${LAST_FM_CONFIG.MAX_TRACKS}`
 
-		const response = await fetch(lastPlayedTracksUrl)
+		const response = await fetch(lastPlayedTracksUrl, { next: { revalidate: TEN_MINUTES } })
 		const payload = await response.json()
 		const parsed = lastFmResponseSchema.safeParse(payload)
 
