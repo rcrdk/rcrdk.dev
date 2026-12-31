@@ -335,7 +335,7 @@ const messages = {
 				title: 'Front-End/Full-Stack Developer at Sou Digital',
 				timeRange: '2013 - 2024',
 				location: 'Timbó, SC, Brazil',
-				remoteOrPresencial: 'On-site',
+				remoteOrPresencial: 'On-site and remote',
 				description: [
 					'Contributed to the design and development of <strong>websites, landing pages, web applications, e-commerce platforms, and proprietary systems</strong>, supporting the technical evolution and scalability of company solutions.',
 					'<strong>Delivered 200+ projects</strong> throughout career for national and international clients across multiple industries.',
