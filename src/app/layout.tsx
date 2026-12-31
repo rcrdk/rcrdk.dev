@@ -62,6 +62,7 @@ export default async function RootLayout({ children }: Readonly<RootLayoutProps>
 		<html
 			lang={locale}
 			translate="no"
+			data-scroll-behavior="smooth"
 			className="text-content-light dark:text-content-dark layout:overflow-hidden w-full scroll-smooth bg-white font-sans antialiased dark:bg-black"
 			suppressHydrationWarning
 		>
