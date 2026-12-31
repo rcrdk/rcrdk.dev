@@ -11,7 +11,7 @@ The site is available in English (https://rcrdk.dev) and Brazilian Portuguese (h
 ## Current role
 
 - **Senior Front-End Engineer at SysMap** (2026 – Present, remote, São Paulo, SP, Brazil), allocated to Vivo (Telefônica)
-- **Main product:** **Gov Arch**, an in-house enterprise architecture governance platform that replaces a third-party tool
+- **Main product:** **Gov Arch**, an in-house enterprise architecture governance platform built around business needs
 - **Role:** leads front-end development
 - **Stack highlights:** React, TypeScript, single-spa, Webpack, TanStack Query, React Hook Form, Zod, Vitest, Testing Library
 - **Deliverables:** Gov Arch micro-frontend integrated with microservice REST APIs, interactive relationship map, draw.io and LikeC4 diagram editors, metamodel-driven forms, role- and resource-based permissions, audit history
