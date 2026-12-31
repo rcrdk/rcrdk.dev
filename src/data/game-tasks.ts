@@ -60,13 +60,13 @@ export const ALL_GAME_TASKS: GameTaskObject[] = [
 		id: 'switch-language',
 		icon: '🌎',
 		listItem: {
-			title: { en: 'Bilingual', 'pt-br': 'Bilingue' },
+			title: { en: 'Bilingual', 'pt-br': 'Bilíngue' },
 			hint: { en: 'You changed the site language.', 'pt-br': 'Você mudou o idioma do site.' },
 		},
 		toastItem: {
 			title: { en: 'You just changed the language!', 'pt-br': 'Você acabou de mudar o idioma!' },
 			hint: {
-				en: 'Can you get to know me best in english?',
+				en: 'Can you get to know me better in English?',
 				'pt-br': 'Acha que consegue me conhecer melhor em português?',
 			},
 		},
@@ -80,14 +80,14 @@ export const ALL_GAME_TASKS: GameTaskObject[] = [
 		listItem: {
 			title: { en: 'Music lover', 'pt-br': 'Amante de música' },
 			hint: {
-				en: "Checked what I've been listening on Apple Music.",
+				en: "Checked what I've been listening to on Apple Music.",
 				'pt-br': 'Viu o que andei ouvindo no Apple Music.',
 			},
 		},
 		toastItem: {
 			title: { en: 'So, what do you think?', 'pt-br': 'Então, o que achou?' },
 			hint: {
-				en: 'Have you ever listened to one o those songs?',
+				en: 'Have you ever listened to one of those songs?',
 				'pt-br': 'Já ouviu alguma vez algumas dessas músicas?',
 			},
 		},
@@ -99,13 +99,13 @@ export const ALL_GAME_TASKS: GameTaskObject[] = [
 		listItem: {
 			title: { en: 'Screensaver', 'pt-br': 'Protetor de tela' },
 			hint: {
-				en: 'Just close this dialog and take your hand of your mouse for a while. Hint: repeat it some times.',
+				en: 'Just close this dialog and take your hand off your mouse for a while. Hint: repeat it a few times.',
 				'pt-br': 'Feche essa modal e tire a mão do seu mouse por um tempinho. Dica: faça mais de uma vez.',
 			},
 		},
 		toastItem: {
 			title: { en: 'Knock, Knock! Are you there?', 'pt-br': 'Toc, Toc! Ainda está aí?' },
-			hint: { en: "I don't see any movment around here.", 'pt-br': 'Não estou vendo nenhuma movimentação por aqui.' },
+			hint: { en: "I don't see any movement around here.", 'pt-br': 'Não estou vendo nenhuma movimentação por aqui.' },
 		},
 		points: 10,
 	},
@@ -117,7 +117,7 @@ export const ALL_GAME_TASKS: GameTaskObject[] = [
 			hint: { en: 'Simply: ↑ ↑ ↓ ↓ ← → ← → B A', 'pt-br': 'Resumo: ↑ ↑ ↓ ↓ ← → ← → B A' },
 		},
 		toastItem: {
-			title: { en: "You did't miss a key!", 'pt-br': 'Você não errou um dígito!' },
+			title: { en: "You didn't miss a key!", 'pt-br': 'Você não errou um dígito!' },
 			hint: {
 				en: 'Konami code is a classic easter egg, it seemed fundamental.',
 				'pt-br': 'Não podia faltar o código Konami, um clássico necessário.',
@@ -135,7 +135,7 @@ export const ALL_GAME_TASKS: GameTaskObject[] = [
 		toastItem: {
 			title: { en: 'Are you curious or a game player?', 'pt-br': 'Você é curioso ou um grande jogador?' },
 			hint: {
-				en: "If you are curious about me, I'm happy. If you a game player, I'm happy with you 10 extra points.",
+				en: "If you are curious about me, I'm happy. If you're a game player, I'm happy with your 10 extra points.",
 				'pt-br': 'Se você está curioso a meu respeito, fico feliz. Se você é um jogador, fico feliz com seus 10 pontos extras.',
 			},
 		},
@@ -185,7 +185,7 @@ export const ALL_GAME_TASKS: GameTaskObject[] = [
 		listItem: {
 			title: { en: 'Mysterious button', 'pt-br': 'Botão misterioso' },
 			hint: {
-				en: "Find a button that doesn't seems to be... right. Hint: wait some seconds to grab your points.",
+				en: "Find a button that doesn't seem to be... right. Hint: wait some seconds to grab your points.",
 				'pt-br': 'Encontre um botão que não parece ser... certo. Dica: aguarde alguns segundos para pegar seus pontos. ',
 			},
 		},
@@ -208,7 +208,7 @@ export const ALL_GAME_TASKS: GameTaskObject[] = [
 		toastItem: {
 			title: { en: 'CSS: Cansei de Ser Sexy', 'pt-br': 'CSS: Cansei de Ser Sexy' },
 			hint: {
-				en: "Translated to I'm Tired of Being Sexy, CSS is a 2000's brazilian indie band, and like Cascading Style Sheets, I LOVE IT!",
+				en: "Translated to I'm Tired of Being Sexy, CSS is a 2000s Brazilian indie band, and like Cascading Style Sheets, I LOVE IT!",
 				'pt-br': 'CSS é uma banda brasileira indie que surgiu nos anos 2000, e assim como Cascading Style Sheets, É BOM DEMAISSSS.',
 			},
 		},
@@ -244,7 +244,7 @@ export const ALL_GAME_TASKS: GameTaskObject[] = [
 			title: { en: 'Finally an actual game!', 'pt-br': 'Finalmente um jogo de verdade!' },
 			hint: {
 				en: 'I probably spend more time playing than developing this feature. P.s.: I marked 9,900 points.',
-				'pt-br': 'Eu devo ter passado mais tempo jogando do que implementando o jogo. P.s.: Marquei mais de 9.900 pontos.,',
+				'pt-br': 'Eu devo ter passado mais tempo jogando do que implementando o jogo. P.s.: Marquei mais de 9.900 pontos.',
 			},
 		},
 		points: 10,
@@ -257,7 +257,7 @@ export const ALL_GAME_TASKS: GameTaskObject[] = [
 			hint: { en: 'Hint: refresh the page as long as you want.', 'pt-br': 'Dica: atualize a página algumas vezes.' },
 		},
 		toastItem: {
-			title: { en: 'Feeling lost?', 'pt-br': 'Se sentido pedido?' },
+			title: { en: 'Feeling lost?', 'pt-br': 'Se sentindo perdido?' },
 			hint: {
 				en: 'The bad news is: you are lost. The good news: you just earned 10 points.',
 				'pt-br': 'O lado negativo: estar perdido. O lado positivo: ganhar 10 pontos.',
