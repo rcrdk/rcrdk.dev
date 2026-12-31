@@ -4,12 +4,19 @@ import { getTranslations } from 'next-intl/server'
 
 import { CompanyProjectsContainer } from '@/app/[locale]/(pages)/projects/[companySlug]/components/container'
 import { getLanguageAlternates, getLocalizedUrl, ignorePagesRobots } from '@/config/metadata'
+import { PROJECTS } from '@/data/projects'
 import { getCurrentLocale } from '@/i18n/get-current-locale'
 import { env } from '@/lib/env'
 import { getHistoryItemBySlug, getProjectsByCompanySlug } from '@/utils'
 
 interface CompanyProjectsPageProps {
 	params: Promise<{ companySlug: string }>
+}
+
+export const generateStaticParams = () => {
+	const companySlugs = new Set(PROJECTS.map((project) => project.companySlug))
+
+	return [...companySlugs].map((companySlug) => ({ companySlug }))
 }
 
 export async function generateMetadata({ params }: CompanyProjectsPageProps): Promise<Metadata> {

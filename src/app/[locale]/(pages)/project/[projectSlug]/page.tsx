@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 
 import { ProjectContainer } from '@/app/[locale]/(pages)/project/[projectSlug]/components/container'
 import { getLanguageAlternates, getLocalizedUrl, ignorePagesRobots } from '@/config/metadata'
+import { PROJECTS } from '@/data/projects'
 import { getCurrentLocale } from '@/i18n/get-current-locale'
 import { env } from '@/lib/env'
 import { getProjectBySlug } from '@/utils'
@@ -13,6 +14,8 @@ const PROJECT_SEO_SLUGS = new Set(['hero-mobile', 'hero-desktop'])
 interface ProjectPageProps {
 	params: Promise<{ projectSlug: string }>
 }
+
+export const generateStaticParams = () => PROJECTS.map(({ slug }) => ({ projectSlug: slug }))
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
 	const { projectSlug } = await params
