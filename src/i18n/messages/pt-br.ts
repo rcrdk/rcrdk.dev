@@ -359,7 +359,7 @@ const messages = {
 					'Desenvolvimento de mais de <strong>200+ projetos</strong> ao longo da trajetória, atendendo clientes como Uniasselvi, Unifique, Mueller, Grupo Kyly, Adapcon, Oficina3D, B+CA (Milton Nascimento, Emicida, Cazuza), Prefeitura de Blumenau, Roto Fermax, Viacredi, Móveis Butzke, G eo Marine Survey Systems, Linklaw e Cadastra.',
 					'Participação ativa na evolução do <strong>CMS proprietário</strong>, implementando melhorias estruturais que aceleraram em pelo menos 2x o processo de criação de módulos e gestão de conteúdo em novos projetos.',
 					'Desenvolvimento de interfaces complexas com foco em performance, organização de código e padronização arquitetural utilizando <strong>HTML, CSS, Sass, JavaScript, jQuery e Webpack</strong>.',
-					'Em projetos específicos, atuação também como Full-Stack, desenvolvendo integrações e funcionalidades back-end com <strong>PHP, Laravel, MySQL (Eloquent), Opencart e plataformas como Tray</strong>.',
+					'Em projetos específicos, atuação também como Full-Stack, desenvolvendo integrações e funcionalidades back-end com <strong>PHP, Laravel e MySQL (Eloquent)</strong>.',
 				],
 			},
 			{

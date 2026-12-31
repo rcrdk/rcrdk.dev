@@ -41,7 +41,7 @@ The site is available in English (https://rcrdk.dev) and Brazilian Portuguese (h
 ### Sou Digital: Front-End / Full-Stack Developer (2013 – 2024, on-site → remote)
 - Websites, landing pages, web apps, e-commerce, proprietary CMS, https://sou.digital
 - 200+ delivered projects for national and international clients
-- HTML, CSS, Sass, JavaScript, jQuery, Webpack; PHP, Laravel, MySQL, OpenCart on full-stack work
+- HTML, CSS, Sass, JavaScript, jQuery, Webpack; PHP, Laravel, MySQL on full-stack work
 - Improved proprietary CMS (faster module and content workflows)
 
 ### Sonica: Front-End Developer (2017 – 2021, within Sou Digital)
@@ -64,7 +64,7 @@ Skills below mirror the portfolio site (`src/data/skills.ts`). Grouped by catego
 React, TypeScript, Next.js, JavaScript, Micro-frontends, single-spa, Design Systems, TailwindCSS, A11y, Web Vitals, PWA, Server Components, RSC, SSR, SSG, Responsive Design, HTML, CSS, Sass, SEO, i18n, Context API, Service Worker, IndexedDB, Local Storage, Session Storage, CSS-in-JS, Vue.js
 
 ### Back-end
-Node.js, Fastify, NestJS, PostgreSQL, Prisma ORM, Redis, PHP, Laravel, MySQL, OpenCart
+Node.js, Fastify, NestJS, PostgreSQL, Prisma ORM, Redis, PHP, Laravel, MySQL
 
 ### Mobile
 React Native, Expo, React Native Reanimated, React Native Gesture Handler, React Native Navigation, React Native Skia
