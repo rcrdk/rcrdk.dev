@@ -44,7 +44,7 @@ export function LocaleSwitcher({ variant = 'vertical' }: Readonly<LocaleSwitcher
 	const { triggerHaptic } = useHaptics()
 
 	const containerRef = useRef<ComponentRef<'div'> | null>(null)
-	const itemRefs = useRef<Partial<Record<LocalesType, ComponentRef<'button'>>>>({})
+	const itemRefs = useRef<Partial<Record<LocalesType, ComponentRef<'a'>>>>({})
 
 	const getActiveElement = useCallback(() => itemRefs.current[currentLocale] ?? null, [currentLocale])
 
@@ -87,6 +87,7 @@ export function LocaleSwitcher({ variant = 'vertical' }: Readonly<LocaleSwitcher
 				{LANGUAGES_AVAILABLE.map((lang) => (
 					<LocaleSwitcherItem
 						key={lang.prefix}
+						locale={lang.prefix}
 						title={lang.title}
 						acronym={lang.acronym}
 						isActive={currentLocale === lang.prefix}

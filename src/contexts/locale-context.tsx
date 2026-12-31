@@ -4,9 +4,10 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import type { AbstractIntlMessages } from 'next-intl'
 import { NextIntlClientProvider } from 'next-intl'
 
-import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, locales, type LocalesType } from '@/i18n/config'
+import { locales, type LocalesType } from '@/i18n/config'
 import { loadMessages, prefetchMessages, seedMessageCache } from '@/i18n/load-messages'
 import { getPathname } from '@/i18n/navigation'
+import { storeLocale } from '@/i18n/store-locale'
 import { stripLocalePrefix } from '@/i18n/strip-locale-prefix'
 
 interface LocaleContextValue {
@@ -53,7 +54,7 @@ export function LocaleProvider({ children, initialLocale, initialMessages }: Rea
 
 			setDisplayLocale(nextLocale)
 			document.documentElement.lang = nextLocale
-			document.cookie = `${LOCALE_COOKIE}=${nextLocale};path=/;max-age=${LOCALE_COOKIE_MAX_AGE};SameSite=Lax`
+			storeLocale(nextLocale)
 
 			const nextMessages = await loadMessages(nextLocale)
 			setActiveLocale(nextLocale)
