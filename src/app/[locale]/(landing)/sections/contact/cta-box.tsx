@@ -5,11 +5,13 @@ import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
 import { ANALYTICS_EVENTS } from '@/config/analytics-events'
-import { LINKS } from '@/config/links'
+import { LINKS, RESUME_LINKS } from '@/config/links'
 import { DEFAULT_BUTTON_PROPS } from '@/constants/contact'
+import { useCurrentLocale } from '@/hooks/use-current-locale'
 
 export function ContactCtaBox() {
 	const __ = useTranslations('Contact')
+	const locale = useCurrentLocale()
 
 	return (
 		<div className="squircle-rounded flex items-center gap-6 rounded-2xl bg-black/5 p-5 max-[767px]:flex-col max-[767px]:items-start max-[767px]:gap-4 sm:mt-16 dark:bg-white/10">
@@ -29,7 +31,7 @@ export function ContactCtaBox() {
 
 				<Button
 					{...DEFAULT_BUTTON_PROPS}
-					href={LINKS.resume}
+					href={RESUME_LINKS[locale]}
 					analytics={{ name: ANALYTICS_EVENTS.resumeClick, data: { section: 'contact' } }}
 				>
 					<IconFileDescription aria-hidden />

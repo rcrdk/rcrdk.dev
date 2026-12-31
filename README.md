@@ -41,19 +41,20 @@ I'm **Ricardo Augusto Kowalski**, a senior front-end engineer from Timbó, Santa
 
 ## 🔗 Links
 
-| Link                                                                                              | What you will find                                         |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [rcrdk.dev](https://rcrdk.dev)                                                                    | Portfolio in English and Brazilian Portuguese              |
-| [llms.txt](https://rcrdk.dev/llms.txt)                                                            | Full profile in plain text, for AI assistants and crawlers |
-| [MySide projects](https://rcrdk.dev/projects/myside)                                              | Hero Mobile and Hero Desktop                               |
-| [Meu Rosinha projects](https://rcrdk.dev/projects/meu-rosinha)                                    | Web app, website and online store                          |
-| [Rocketseat projects](https://rcrdk.dev/projects/rocketseat)                                      | React, Node.js and React Native studies                    |
-| [Sou Digital projects](https://rcrdk.dev/projects/sou-digital)                                    | Websites and web apps built for clients                    |
-| [agent-kit](https://github.com/rcrdk/agent-kit)                                                   | Open kit of skills, rules and review agents                |
-| [Resume](https://drive.google.com/drive/folders/1xZ4LabVNZrWbp6TTgF9_wzu9IpveGkIX?usp=share_link) | PDFs in English and Portuguese                             |
-| [LinkedIn](https://linkedin.com/in/rcrdk)                                                         | Career, courses and certifications                         |
-| [GitHub](https://github.com/rcrdk)                                                                | Code and personal projects                                 |
-| [Behance](https://behance.net/rcrdk)                                                              | Visual projects                                            |
+| Link                                                                      | What you will find                                         |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [rcrdk.dev](https://rcrdk.dev)                                            | Portfolio in English and Brazilian Portuguese              |
+| [llms.txt](https://rcrdk.dev/llms.txt)                                    | Full profile in plain text, for AI assistants and crawlers |
+| [MySide projects](https://rcrdk.dev/projects/myside)                      | Hero Mobile and Hero Desktop                               |
+| [Meu Rosinha projects](https://rcrdk.dev/projects/meu-rosinha)            | Web app, website and online store                          |
+| [Rocketseat projects](https://rcrdk.dev/projects/rocketseat)              | React, Node.js and React Native studies                    |
+| [Sou Digital projects](https://rcrdk.dev/projects/sou-digital)            | Websites and web apps built for clients                    |
+| [agent-kit](https://github.com/rcrdk/agent-kit)                           | Open kit of skills, rules and review agents                |
+| [Resume](https://rcrdk.dev/resume/ricardo-augusto-kowalski-resume-en.pdf) | PDF in English                                             |
+| [CV](https://rcrdk.dev/resume/ricardo-augusto-kowalski-cv-pt-br.pdf)      | PDF in Portuguese                                          |
+| [LinkedIn](https://linkedin.com/in/rcrdk)                                 | Career, courses and certifications                         |
+| [GitHub](https://github.com/rcrdk)                                        | Code and personal projects                                 |
+| [Behance](https://behance.net/rcrdk)                                      | Visual projects                                            |
 
 ## 💻 Contact me
 

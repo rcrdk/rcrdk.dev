@@ -164,7 +164,8 @@ Yes. Ricardo is open to collaborating on projects and products, mainly in front-
 
 - [Portfolio](https://rcrdk.dev): experience, education, skills and contact
 - [Portfolio in Portuguese](https://rcrdk.dev/pt-br): the same content in Brazilian Portuguese
-- [Resume](https://drive.google.com/drive/folders/1xZ4LabVNZrWbp6TTgF9_wzu9IpveGkIX?usp=share_link): PDFs in English and Portuguese
+- [Resume](https://rcrdk.dev/resume/ricardo-augusto-kowalski-resume-en.pdf): PDF in English
+- [CV](https://rcrdk.dev/resume/ricardo-augusto-kowalski-cv-pt-br.pdf): PDF in Portuguese
 - [LinkedIn](https://linkedin.com/in/rcrdk): career, courses and certifications
 - [GitHub](https://github.com/rcrdk): code and personal projects
 
