@@ -24,7 +24,7 @@ Public personal site: portfolio, work history, and skills, plus a small game wit
 
 - Every text exists in English and Brazilian Portuguese. Change both in the same commit.
 - English is the default language and has no prefix. Portuguese is under `/pt-br`.
-- The same facts appear in the messages, `src/data/`, `src/config/json-ld.ts`, `public/llms.txt`, and `README.md`. Update all of them together.
+- The same facts appear in the messages, `src/data/`, `src/config/json-ld.ts`, and `public/llms.txt`. Update all of them together.
 - Never invent facts, numbers, job titles, or dates. Ask when something is missing.
 
 ## Domain terms
