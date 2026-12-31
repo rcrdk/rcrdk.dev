@@ -335,10 +335,10 @@ const messages = {
 				title: 'Desenvolvedor Front-End/Full-Stack na Sou Digital',
 				timeRange: '2013 - 2024',
 				location: 'Timbó, SC',
-				remoteOrPresencial: 'Presencial',
+				remoteOrPresencial: 'Presencial e remoto',
 				description: [
 					'Atuação na concepção e desenvolvimento de <strong>websites, landing pages, web apps, e-commerces e plataformas proprietárias</strong>, contribuindo para a evolução técnica e escalabilidade das soluções entregues pela empresa.',
-					'Desenvolvimento de mais de <strong>200+ projetos</strong> ao longo da trajetória, atendendo clientes como Uniasselvi, Unifique, Mueller, Grupo Kyly, Adapcon, Oficina3D, B+CA (Milton Nascimento, Emicida, Cazuza), Prefeitura de Blumenau, Roto Fermax, Viacredi, Móveis Butzke, G eo Marine Survey Systems, Linklaw e Cadastra.',
+					'Desenvolvimento de mais de <strong>200 projetos</strong> ao longo da trajetória, atendendo clientes como Uniasselvi, Unifique, Mueller, Grupo Kyly, Adapcon, Oficina3D, B+CA (Milton Nascimento, Emicida, Cazuza), Prefeitura de Blumenau, Roto Fermax, Viacredi, Móveis Butzke, Geo Marine Survey Systems, Linklaw e Cadastra.',
 					'Participação ativa na evolução do <strong>CMS proprietário</strong>, implementando melhorias estruturais que aceleraram em pelo menos 2x o processo de criação de módulos e gestão de conteúdo em novos projetos.',
 					'Desenvolvimento de interfaces complexas com foco em performance, organização de código e padronização arquitetural utilizando <strong>HTML, CSS, Sass, JavaScript, jQuery e Webpack</strong>.',
 					'Em projetos específicos, atuação também como Full-Stack, desenvolvendo integrações e funcionalidades back-end com <strong>PHP, Laravel e MySQL (Eloquent)</strong>.',
