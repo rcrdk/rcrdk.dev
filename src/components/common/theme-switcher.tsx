@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { Suspense, use, useEffect } from 'react'
 import { IconMoon, IconSun, IconSunMoon } from '@tabler/icons-react'
 import { AnimatePresence } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
+import { browser } from 'react-dom'
 
 import { MotionSpan } from '@/components/animated/motion'
 import { Button } from '@/components/ui/button'
@@ -13,12 +14,13 @@ import { useGame } from '@/hooks/use-game'
 
 const DISABLE_TRANSITIONS_DELAY = 100
 
-export function ThemeSwitcher() {
+function ThemeSwitcherButton() {
+	// The saved theme only exists in the browser
+	use(browser())
+
 	const __ = useTranslations('Default')
 	const { setTheme, theme: currentTheme, systemTheme: deviceTheme } = useTheme()
 	const { onCompleteTask } = useGame()
-
-	const [mounted, setMounted] = useState(false)
 
 	const systemTheme = { mode: 'system', title: __('mode.default'), Icon: IconSunMoon }
 
@@ -42,8 +44,6 @@ export function ThemeSwitcher() {
 		setTheme('system')
 	}
 
-	useEffect(() => setMounted(true), [])
-
 	useEffect(() => {
 		const timer = setTimeout(
 			() => document.documentElement.classList.remove('disable-transitions'),
@@ -51,13 +51,6 @@ export function ThemeSwitcher() {
 		)
 		return () => clearTimeout(timer)
 	}, [currentTheme])
-
-	if (!mounted)
-		return (
-			<Button as="div" variant="discret" className="pointer-events-none opacity-60" icon>
-				<IconSunMoon aria-hidden />
-			</Button>
-		)
 
 	const { title, Icon } = getActiveTheme
 
@@ -78,5 +71,19 @@ export function ThemeSwitcher() {
 				</AnimatePresence>
 			</div>
 		</Button>
+	)
+}
+
+export function ThemeSwitcher() {
+	return (
+		<Suspense
+			fallback={
+				<Button as="div" variant="discret" className="pointer-events-none opacity-60" icon>
+					<IconSunMoon aria-hidden />
+				</Button>
+			}
+		>
+			<ThemeSwitcherButton />
+		</Suspense>
 	)
 }
