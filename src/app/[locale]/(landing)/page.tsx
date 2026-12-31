@@ -6,6 +6,7 @@ import { Education } from '@/app/[locale]/(landing)/sections/education'
 import { Experiences } from '@/app/[locale]/(landing)/sections/experiences'
 import { Hero } from '@/app/[locale]/(landing)/sections/hero'
 import { Skills } from '@/app/[locale]/(landing)/sections/skills'
+import { DocumentTitle } from '@/components/common/document-title'
 import { Header } from '@/components/common/header'
 import { LazyScreensaver } from '@/components/common/lazy-screensaver'
 import { LazySpecialDates } from '@/components/common/lazy-special-dates'
@@ -79,6 +80,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
 	return (
 		<div className="layout:flex-row layout:items-start relative flex flex-col items-center">
+			<DocumentTitle />
+
 			<main className="layout:self-stretch max-layout-breakpoint:overflow-hidden order-2 flex w-screen max-w-screen grow">
 				<Container
 					size="center"
