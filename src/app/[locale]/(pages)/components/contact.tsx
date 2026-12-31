@@ -5,11 +5,13 @@ import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
 import { ANALYTICS_EVENTS } from '@/config/analytics-events'
-import { LINKS } from '@/config/links'
+import { LINKS, RESUME_LINKS } from '@/config/links'
 import { BUTTONS, DEFAULT_BUTTON_PROPS, EXTERNAL_BUTTON_LINK_PROPS } from '@/constants/contact'
+import { useCurrentLocale } from '@/hooks/use-current-locale'
 
 export function PageContact() {
 	const __ = useTranslations('Contact')
+	const locale = useCurrentLocale()
 
 	return (
 		<div className="mx-auto max-w-[768px] py-[16vw] lg:py-[9vw]">
@@ -62,7 +64,7 @@ export function PageContact() {
 
 						<Button
 							{...DEFAULT_BUTTON_PROPS}
-							href={LINKS.resume}
+							href={RESUME_LINKS[locale]}
 							analytics={{ name: ANALYTICS_EVENTS.resumeClick, data: { section: 'project_page' } }}
 						>
 							<IconFileDescription aria-hidden />
