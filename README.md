@@ -75,3 +75,9 @@ I'm **Ricardo Augusto Kowalski**, a senior front-end engineer from Timbó, Santa
 - [**React Tetris**](https://github.com/brandly/react-tetris): Ok, a giving you a spoiler of one of my easter eggs here.
 - [**Canvas Confetti**](https://github.com/catdad/canvas-confetti): Everybody loves confetti. That's it!
 - You can check on `package.json` for more cool packages that I used.
+
+---
+
+## 📄 License
+
+The source code is under the [MIT License](LICENSE). Texts, photos, logos, audio and project images are not included and may not be reused without permission. Third-party code keeps its own license: see the [third-party notices](THIRD-PARTY-NOTICES.md) and, for `.claude/`, the [agent-kit credits](.claude/skills/rcrdk-licenses.md).

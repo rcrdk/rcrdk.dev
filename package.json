@@ -2,6 +2,7 @@
 	"name": "rcrdk.dev",
 	"version": "2.0.0",
 	"private": true,
+	"license": "SEE LICENSE IN README.md",
 	"scripts": {
 		"dev": "rm -rf .next && next dev --turbopack",
 		"build": "next build",
