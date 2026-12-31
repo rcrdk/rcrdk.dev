@@ -42,7 +42,8 @@ export const SKILLS_LIST = [
 	{ title: 'PHP', categories: ['back-end'], Icon: IconBrandPhp, fill: false },
 	{ title: 'Laravel', categories: ['back-end'], Icon: IconBrandLaravel, fill: false },
 	{ title: 'MySQL', categories: ['back-end'], Icon: IconBrandMysql, fill: false },
-	{ title: 'OpenCart', categories: ['back-end'], Icon: IconShoppingCart, fill: false },
+	// No category: used in the stack of a project, but hidden from the skills section
+	{ title: 'OpenCart', categories: [], Icon: IconShoppingCart, fill: false },
 	{ title: 'React Native', categories: ['mobile'], Icon: IconBrandReactNative, fill: false },
 	{ title: 'Expo', categories: ['mobile'], Icon: ExpoIcon },
 	{ title: 'React Native Reanimated', categories: ['mobile'], Icon: ReactNativeReanimatedIcon },

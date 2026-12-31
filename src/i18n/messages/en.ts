@@ -359,7 +359,7 @@ const messages = {
 					'<strong>Delivered 200+ projects</strong> throughout career for national and international clients across multiple industries.',
 					'Actively contributed to the evolution of a <strong>proprietary CMS</strong>, implementing structural improvements that accelerated module creation and content management processes by at least 2x.',
 					'Built complex interfaces focused on performance, code organization, and architectural standardization using <strong>HTML, CSS, Sass, JavaScript, jQuery, and Webpack</strong>.',
-					'In specific projects, also worked as a Full-Stack developer, building integrations and back-end features using <strong>PHP, Laravel, MySQL (Eloquent), OpenCart, and platforms such as Tray</strong>.',
+					'In specific projects, also worked as a Full-Stack developer, building integrations and back-end features using <strong>PHP, Laravel, and MySQL (Eloquent)</strong>.',
 				],
 			},
 			{
